@@ -27,6 +27,14 @@ Pack path: `development_resource_packs/Choice Textures_rp/`
 - **Faithful had no 64× file for** these vanilla item PNGs, and vanilla `item_texture.json` does not reference them (the block items use the terrain keys above): `items/chiseled_packed_ice.png`, `items/chiseled_soulshale.png`, `items/packed_ice_bricks.png`, `items/polished_calcite_bricks.png`, `items/polished_calcite_slab_side.png`, `items/snow_bricks.png`.
 - **UI:** Faithful has 4× sheets for every new UI texture (`c_active_hover`, `c_inactive`, `c_inactive_hover`, `c_inactivehover`, `shield`, `shield_pressed`, `freezing_effect`). No UI gap. `c_*` is referenced from vanilla `ui/inventory_screen.json`.
 
+## 2026-11-15 — Choice Mobs & UI derivative (issue #86)
+
+- Not a change to Choice Textures art or manifest. New pack: `development_resource_packs/Choice_Mobs_UI/` (`v26.11.15 Choice Mobs & UI`, manifest `1.0.0`, new UUIDs).
+- Copied, unchanged, from this pack: mob sheets under `textures/entity/` (animals, monsters, villagers, wandering trader, illagers, golems, bosses, babies, tames, horse/llama/nautilus tack, saddles, happy-ghast harness), the clock and compass item/atlas PNGs, all of `textures/ui/`, and `font/`.
+- Left out on purpose: spawn eggs (`spawn_egg_*` and legacy `egg_*`), blocks, other items, boats, chests, signs, banners, shields, and this pack's `terrain_texture.json` / `flipbook_textures.json` / block sheets.
+- Art sources are the Choice sheets that were copied. Most animal sheets are **Natural Texture Pack 1.0.89** (Minecraft Marketplace, private). Do not publish Choice Mobs & UI as a GitHub Release. Faithful 64x r14 mob sheets keep the unmodified license at `Choice_Mobs_UI/credits/faithful64/LICENSE.txt`. Full include/exclude list: `Choice_Mobs_UI/README.md` and `Choice_Mobs_UI/credits/SOURCES.md`.
+- **2026-12-08 follow-up** (overlay manifest `1.0.0` → `1.0.1`, display `v26.12.08 Choice Mobs & UI`, UUIDs unchanged): copied the Faithful 64x Release 16 frostbite sheets (`frostbite.png`, `frostbite_baby.png`) and the 26.70 UI (`freezing_effect`, `shield`, `shield_pressed`, the four `c_*` icons, and replaced `panorama_0`–`5`). Did not copy the frostbite spawn egg, block or item sheets, the freezing particle, or `terrain_texture.json`.
+
 ## 2026-10-12 — Revert Natural chicken and sea turtle sheets (#81)
 
 - **Issue:** #81. Players disliked the Natural Texture chicken and turtle sheets that landed in #76 and #78.
