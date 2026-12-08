@@ -1,5 +1,14 @@
 # Changelog
 
+## v26.12.08a — manifest 1.0.27
+
+Merged main after Deep Freeze (#88, `82dcd83d`). Main was `1.0.26` and `v26.12.08 Choice Textures`. This fork is `1.0.27` / `v26.12.08a Choice Textures`. UUIDs unchanged. `pbr` and `min_engine_version` `[1, 21, 120]` kept. The only manifest conflict was the patch number (`1.0.25` vs `1.0.26`).
+
+- 36 Faithful 64x Release 16 texture sets plus their `*_mers.tga` maps, from commit `db131873`. `format_version` `1.21.30`, color pointed at Choice's file, no heightmap or normal. UI and panoramas excluded. `textures/particle/freezing` included.
+- Jukebox side and top replaced the old uniform-MERS sets. The uniform generator now reports 1,284 sets; those two are hand-authored image MERS and are left alone on re-run.
+- Ten MERS maps were 24-bit. They were saved as 32-bit with alpha 0 so the MERS layer is 4-channel. RGB is Faithful's. Listed in `credits/SOURCE_TRACKING.md`.
+- `textures_list.json` lists each new `*_mers` path.
+
 ## v26.11.13 — manifest 1.0.25
 
 Vibrant Visuals phases 1 and 2, merged with main after #80 (`4c3c6e7f`, torches and flipbooks) and #83 (`db0651c6`, suspicious gravel). Main was `1.0.24`. This branch is `1.0.25`. No `.mcpack` is committed.

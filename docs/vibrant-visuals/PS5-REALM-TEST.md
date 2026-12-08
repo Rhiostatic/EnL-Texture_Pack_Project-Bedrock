@@ -2,12 +2,12 @@
 
 Nothing in this change was loaded on a PS5 or in a Realm. `tools/choice_vv/validate_vv.py` only checks JSON. Do this pass before treating VV as done.
 
-Pack on this branch: manifest `1.0.25`, `pack.name` `v26.11.13 Choice Textures`. Build the mcpack from the branch when you test. The earlier 1.0.23 archive does not include the torch and gravel sets. Apply Choice on the Realm as the base pack. Other packs can stay above it for the last check.
+Pack on this branch: manifest `1.0.27`, `pack.name` `v26.12.08a Choice Textures`. Build the mcpack from the branch when you test. Apply Choice on the Realm as the base pack. Other packs can stay above it for the last check.
 
 ## First
 
 1. **VV can be selected.** Save and exit, then Settings → Video → Graphics Mode. With Choice active and no other pack that lacks `pbr`, Vibrant Visuals should be available, not greyed out. Help: incompatible worlds or texture packs disable the mode. If it is greyed out, disable packs above Choice one at a time. Split-screen greys it out on purpose (below).
-2. **Choice block colors under VV.** Stand somewhere with stone, grass, and a wood plank. The art should be Choice, not vanilla 16×. This is the texture-set test. If vanilla art shows, the same-pack color rule is still winning and the generated sets are not overriding.
+2. **Choice block colors under VV.** Stand somewhere with stone, grass, and a wood plank, then the new Deep Freeze blocks (brittle ice, icicle, packed ice bricks, snow bricks, calcite, jukebox). The art should be Choice, not vanilla. Frostbite, the ice ball, and the flurry disc should be Choice too. If vanilla art shows, the same-pack color rule is still winning.
 3. **Fancy looks unchanged.** Switch Graphics Mode to Fancy (exit the world first if the toggle is locked). Grass tint, water color, and fog should match Choice-on-Fancy from before this pack. Classic, if you use it, should too. The color layer is the only one Classic uses; the copied biome files keep vanilla fog and water identifiers.
 
 ## Then

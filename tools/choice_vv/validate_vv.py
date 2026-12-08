@@ -109,11 +109,11 @@ def check_manifest() -> None:
     header = data.get("header", {})
     if header.get("min_engine_version") != [1, 21, 120]:
         fail(f"min_engine_version is {header.get('min_engine_version')}, expected [1, 21, 120]")
-    if header.get("version") != [1, 0, 25]:
+    if header.get("version") != [1, 0, 27]:
         fail(f"header version is {header.get('version')}")
     modules = data.get("modules") or []
-    if not modules or modules[0].get("version") != [1, 0, 25]:
-        fail("module version is not [1, 0, 25]")
+    if not modules or modules[0].get("version") != [1, 0, 27]:
+        fail("module version is not [1, 0, 27]")
     if header.get("uuid") != "c7eb999a-07ec-4fc9-b41a-4bc952734511":
         fail("header uuid changed")
     if modules and modules[0].get("uuid") != "64319acf-204b-4f5c-89ef-38f8d23f2598":
@@ -134,7 +134,7 @@ def check_lang() -> None:
         if "pack.name=" in text:
             found = True
             for line in text.splitlines():
-                if line.startswith("pack.name=") and line != "pack.name=v26.11.13 Choice Textures":
+                if line.startswith("pack.name=") and line != "pack.name=v26.12.08a Choice Textures":
                     fail(f"{path.name} pack.name is {line}")
                 if line.startswith("pack.description=") and not line.split("=", 1)[1].strip():
                     fail(f"{path.name} pack.description is empty")
@@ -228,12 +228,9 @@ def check_lighting() -> None:
 
 def check_texture_sets() -> None:
     report = load_json(REPORT1)
-    blocks = PACK / "textures" / "blocks"
-    sets = list(blocks.rglob("*.texture_set.json")) if blocks.exists() else []
-    if report:
-        expected = report.get("generated", report.get("written", 0) + report.get("unchanged", 0))
-        if len(sets) != expected:
-            fail(f"texture set count {len(sets)} != report {expected}")
+    textures = PACK / "textures"
+    sets = list(textures.rglob("*.texture_set.json")) if textures.exists() else []
+    uniform_count = 0
     for path in sets:
         if path.name.replace(".texture_set.json", "") and Path(path.name).stem:
             pass
@@ -260,8 +257,18 @@ def check_texture_sets() -> None:
         if not matches:
             fail(f"{path.name}: color {color} has no image beside it")
         mers = body.get("metalness_emissive_roughness_subsurface")
-        if mers != UNIFORM_MERS:
+        if mers == UNIFORM_MERS:
+            uniform_count += 1
+        elif isinstance(mers, str) and mers and "/" not in mers and "\\" not in mers:
+            mers_images = [parent / f"{mers}{ext}" for ext in COLOR_EXTENSIONS if (parent / f"{mers}{ext}").exists()]
+            if not mers_images:
+                fail(f"{path.name}: MERS image {mers} is missing")
+        else:
             fail(f"{path.name}: MERS is {mers}")
+    if report:
+        expected = report.get("generated", report.get("written", 0) + report.get("unchanged", 0))
+        if uniform_count != expected:
+            fail(f"uniform texture set count {uniform_count} != report {expected}")
 
 
 def check_biomes() -> None:

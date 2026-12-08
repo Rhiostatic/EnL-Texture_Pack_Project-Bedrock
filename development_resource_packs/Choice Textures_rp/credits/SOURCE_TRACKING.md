@@ -12,6 +12,19 @@ Pack path: `development_resource_packs/Choice Textures_rp/`
 3. Credit licenses stay under `credits/` (do not edit Faithful `LICENSE.txt`).
 4. Vibrant Visuals PBR maps (`_mer` / `_mers` / `_normal` / `_heightmap`) are added only in the phase that calls for them, and that phase must log source and provenance here. Do not import those maps while filling color holes. Education Edition stays out. Generated block `.texture_set.json` files are pack config, not art imports; see 2026-11-13.
 
+## 2026-12-08 — Deep Freeze Vibrant Visuals maps (Faithful 64x Release 16)
+
+- **Follows** the color import in the section below (PR #88, now on main). This entry is the MERS half that #88 left for this fork.
+- **Source:** `Faithful-Resource-Pack/Faithful-64x-Bedrock` `@bedrock-latest` commit `db13187357bd0cc35e1f0f9a5d25a60899d31be2` (Faithful 64x - Release 16, 2026-12-07). Same commit as the color PNGs. License file under `credits/faithful64/` was not edited.
+- **Copied:** 36 `.texture_set.json` files and 36 `*_mers.tga` maps. `format_version` `1.21.30`. Each set's `color` is the Choice filename stem in the same folder. `metalness_emissive_roughness_subsurface` names the matching `*_mers` image. No heightmap and no normal, which matches both Faithful's files and the sets already in this fork.
+- **Blocks (24):** `brittle_ice_0`–`3`, `icicle_base`, `icicle_middle`, `icicle_tip`, `icicle_tip_merge`, `icicle_frustrum`, `icicle_side`, `icicle_top`, `ice_crystal`, `packed_ice_bricks`, `chiseled_packed_ice`, `snow_bricks`, `calcite_pillar_side`, `calcite_pillar_top`, `polished_calcite`, `polished_calcite_bricks`, `polished_calcite_slab_side`, `chiseled_soulshale`, `jukebox_bottom`, `jukebox_side`, `jukebox_top`. Jukebox side and top replace the earlier uniform-MERS sets.
+- **Entity (2):** `textures/entity/frostbite/frostbite`, `frostbite_baby`.
+- **Items (9):** `ice_ball`, `icicle`, `ice_crystal`, `music_disc_flurry`, `potion_bottle_freezing`, `potion_bottle_splash_freezing`, `potion_bottle_lingering_freezing`, `tipped_arrow_freezing`, `spawn_eggs/spawn_egg_frostbite`.
+- **Particle (1):** `textures/particle/freezing`. Not UI. Panoramas and UI icons have no sets.
+- **Channel fix:** Faithful's MERS for `brittle_ice_0`–`3`, `chiseled_packed_ice`, `ice_crystal` (block and item), `packed_ice_bricks`, `spawn_egg_frostbite`, and `particle/freezing` are 24-bit RLE TGA (RGB only). A MERS image has to be 4-channel or the set is invalid. Those ten were rewritten as uncompressed 32-bit TGA with the same RGB and alpha 0 (subsurface 0). The other 26 maps were already 32-bit and were copied unchanged.
+- **Preload:** each `*_mers` path was added to `textures/textures_list.json` directly under its color row.
+- **Pack rev:** display `v26.12.08a Choice Textures`; manifest `1.0.26` on main → `1.0.27` here. UUIDs unchanged. `pbr` kept. `min_engine_version` stays `[1, 21, 120]`.
+
 ## 2026-11-13 — Vibrant Visuals phases 1 and 2 (no PBR map art)
 
 - **Not an art fill.** No color PNG/TGA was replaced. No `_mer` / `_mers` / `_normal` / `_heightmap` images were added.

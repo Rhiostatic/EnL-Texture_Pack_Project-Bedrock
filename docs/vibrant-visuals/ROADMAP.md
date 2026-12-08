@@ -1,6 +1,6 @@
 # Vibrant Visuals roadmap
 
-Status is for Choice Textures. "In this PR" means the branch that adds phases 1 and 2 (`v26.11.13`, manifest `1.0.25`, after main absorbed #80 and #83 at `1.0.24`). Later phases are not started. Do not start them by dropping maps into the pack without a design note and a `SOURCE_TRACKING.md` entry.
+Status is for Choice Textures. "In this PR" means the branch that adds phases 1 and 2 (`v26.12.08a`, manifest `1.0.27`, after main absorbed #88 Deep Freeze at `1.0.26`). Later phases are not started. Do not start them by dropping maps into the pack without a design note and a `SOURCE_TRACKING.md` entry. Deep Freeze is the exception already in this PR: those new colors have Faithful MERS maps, logged in `SOURCE_TRACKING.md`.
 
 | Phase | What | Status |
 |---|---|---|

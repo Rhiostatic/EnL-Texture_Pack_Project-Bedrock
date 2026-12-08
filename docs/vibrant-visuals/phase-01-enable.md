@@ -8,10 +8,10 @@ Vanilla baseline for texture-set counts: Mojang `bedrock-samples` tag **v1.26.60
 
 | File | Role |
 |---|---|
-| `development_resource_packs/Choice Textures_rp/manifest.json` | `pbr` capability, `min_engine_version` `[1, 21, 120]`, version `[1, 0, 25]`, `product_type` `addon` |
-| `texts/en_US.lang` | `pack.name=v26.11.13 Choice Textures`. Description unchanged: "An EnL Studios blend of Texture Packs." No other lang file defines `pack.name`. |
+| `development_resource_packs/Choice Textures_rp/manifest.json` | `pbr` capability, `min_engine_version` `[1, 21, 120]`, version `[1, 0, 27]`, `product_type` `addon` |
+| `texts/en_US.lang` | `pack.name=v26.12.08a Choice Textures`. Description unchanged: "An EnL Studios blend of Texture Packs." No other lang file defines `pack.name`. |
 | `pbr/global.json` | Fallback MERS when a texture set does not supply it |
-| `textures/blocks/**/*.texture_set.json` | 1,286 generated sets |
+| `textures/blocks/**/*.texture_set.json` | 1,284 uniform sets, plus Faithful image-MERS sets for Deep Freeze (including jukebox side/top) |
 | `tools/choice_vv/generate_block_texture_sets.py` | Re-runnable generator |
 | `tools/choice_vv/vanilla_block_texture_sets_v1.26.60.5.txt` | Vanilla block texture-set filenames the generator matches |
 | `tools/choice_vv/validate_vv.py` | Schema checks. Not an in-game test. |
@@ -45,11 +45,11 @@ A Choice `stone.png` with no set of its own leaves vanilla's set in charge, and 
 | Count | Meaning |
 |---|---|
 | 1,293 | Vanilla block texture sets in v1.26.60.5 |
-| 1,286 | Sets written into Choice, including torches and suspicious gravel 0–3 |
+| 1,284 | Uniform sets still generated for older block colors. Jukebox side and top moved to Faithful image MERS with Deep Freeze (below), so this is 1,286 minus those two |
 | 7 | Not written: Choice has no image. All seven are Education (`border`, `build_allow`, `build_deny`, `camera_back`, `camera_front`, `camera_side`, `camera_top`) |
 | 226 | Choice block colors with no vanilla set. The PNG override is enough for those. `pbr/global.json` covers missing MERS. `suspicious_gravel_0_v3` is one of these. |
 
-1,286 + 7 = 1,293. Ten stems exist as both `.png` and `.tga` (`fern_carried`, `tallgrass`, both lilac halves, both mangrove-leaf sheets, both mangrove-root sheets, `pale_oak_leaves`, `grass_side_snowed`). They share one set. The color name has no extension, so the game picks `.tga` over `.png`. Main removed `seagrass.tga` (#80); `seagrass.png` remains, and the set still names `seagrass`. `kelp_top_leaf.tga` was removed and Choice has no replacement image and no texture set for it.
+1,284 uniform sets + the 2 jukebox image-MERS sets + 7 Education names with no Choice image = 1,293 vanilla block texture sets from v1.26.60.5. Ten stems exist as both `.png` and `.tga` (`fern_carried`, `tallgrass`, both lilac halves, both mangrove-leaf sheets, both mangrove-root sheets, `pale_oak_leaves`, `grass_side_snowed`). They share one set. The color name has no extension, so the game picks `.tga` over `.png`. Main removed `seagrass.tga` (#80); `seagrass.png` remains, and the set still names `seagrass`. `kelp_top_leaf.tga` was removed and Choice has no replacement image and no texture set for it.
 
 `sandstone_normal`, `red_sandstone_normal`, `piston_top_normal`, and `rail_normal` are color textures. The `_normal` suffix is vanilla's name for that block face, not a normal map. They have sets.
 
@@ -83,7 +83,17 @@ The same reference warns that texture variations do not pick up uniform MERS; th
 
 `textures/flame_atlas.png` is outside `textures/blocks`. Vanilla's `flame_atlas.texture_set.json` uses MERS `[0, 255, 255, 0]` (fully emissive). No Choice set was added. Fire can still show the vanilla atlas under VV. That belongs with phase 6.
 
-Items (850 vanilla sets) and entities (848) were not given Choice sets. A cow or a held apple can still show vanilla under VV. Phase 11.
+Items (850 vanilla sets) and entities (848) were not given Choice sets, except the Deep Freeze frostbite sheets and the new item icons below. A cow or a held apple can still show vanilla under VV. Phase 11.
+
+### Deep Freeze (from main, #88)
+
+Faithful 64x Release 16 (`db131873`) ships a texture set and a `*_mers.tga` for each new color texture. Those sets use `format_version` `1.21.30`, a same-folder `color` name, and `metalness_emissive_roughness_subsurface` pointing at the MERS image. They do not set heightmap or normal. That matches this fork, so the files were copied rather than replaced with the uniform `[0, 0, 255, 0]` fallback.
+
+36 sets: the 24 block names in the changelog (including jukebox side, top, and the new bottom), `frostbite` and `frostbite_baby`, the nine item/spawn-egg names, and `textures/particle/freezing`. No sets for UI or panoramas.
+
+MERS must be 4-channel. Ten Faithful maps were 24-bit RGB. Those were rewritten as 32-bit with alpha 0 (subsurface 0) and the same RGB. **Inferred, not tested:** the game would have rejected the 24-bit files. The other 26 maps were already 32-bit and were not edited.
+
+`textures_list.json` preloads each `*_mers` path. The color rows were already there from #88.
 
 ## Re-run
 
