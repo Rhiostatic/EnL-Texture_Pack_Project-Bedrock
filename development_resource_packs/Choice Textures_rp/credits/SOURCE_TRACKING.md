@@ -12,6 +12,20 @@ Pack path: `development_resource_packs/Choice Textures_rp/`
 3. Credit licenses stay under `credits/` (do not edit Faithful `LICENSE.txt`).
 4. Skip Vibrant Visuals (`_mer` / `_mers` / `_normal` / `_heightmap` / `.texture_set.json`) and Education Edition.
 
+## 2026-12-08 — Bedrock 26.70 Deep Freeze from Faithful 64x Release 16
+
+- **Branch:** `cursor/choice-deep-freeze-26-70-8b33`
+- **Rule:** new and changed Deep Freeze textures only. Existing Choice art for older blocks and items stays, except the jukebox side/top (vanilla changed those too) and `ui/panorama_0`–`5` (Choice already overrides panoramas, so the old sheets would hide the new menu).
+- **Vanilla diff:** Mojang `bedrock-samples` `v1.26.70.26-preview` vs `v1.26.60.5`. No stable 1.26.70 tag was published yet. Terrain atlas gained 19 keys and no old keys changed. Item atlas gained `ice_ball`, `ice_crystal`, `icicle`, `record_flurry`, and `spawn_egg_frostbite`, and appended freezing to the drinkable, splash, lingering, and tipped-arrow arrays. `flipbook_textures.json` did not change. The only changed color PNGs were `jukebox_side`, `jukebox_top`, and `ui/panorama_0`–`5` (plus `ui/panoramahdr_*`, which Choice does not override).
+- **Source:** Faithful 64x - Release 16, `Faithful-Resource-Pack/Faithful-64x-Bedrock` `@bedrock-latest` (`db13187357bd0cc35e1f0f9a5d25a60899d31be2`, 2026-12-07). Header name on that commit is `Faithful 64x - Release 16`, `min_engine_version` `[1, 26, 70]`. Color PNGs only. Every copied sheet is 4× the vanilla 26.70 pixel size, except the panoramas, which Faithful also ships at vanilla's 1024×1024.
+- **Skipped:** `*.texture_set.json`, `*_mers.tga`, and the `pbr` capability (those stay for the Vibrant Visuals fork, PR #85). `spawn_egg_frostbite` (Erik asked to skip new eggs). `textures/entity/frostbite/baby_frostbite.png` (vanilla ships it byte-identical to `frostbite_baby.png`; the frostbite entity uses `frostbite_baby`, and Faithful only has that file). `ui/panoramahdr_*`.
+- **Choice does not ship `item_texture.json`.** No partial item atlas was added. Vanilla 26.70 keys pick up the new item PNGs: `ice_ball`, `ice_crystal`, `icicle`, `record_flurry` → `textures/items/music_disc_flurry`, and the new last entries of `potion_bottle_drinkable` (index 31), `potion_bottle_splash` (30), `potion_bottle_lingering` (21), and `tipped_arrow` (21).
+- **Terrain keys added** to Choice `textures/terrain_texture.json`, matching vanilla 26.70 (indexed array for `brittle_ice`, not random variations). `polished_calcite_side` points at `textures/blocks/polished_calcite_slab_side`. `flipbook_textures.json` was left as-is.
+- **Pack rev:** display `v26.12.08 Choice Textures`; manifest header and module `1.0.24` → `1.0.26` (draft PR #85 already uses `1.0.25`). UUIDs unchanged. `pack.description` unchanged. `min_engine_version` stays `[1, 21, 30]`: the new files are ordinary PNGs and terrain keys, and the blocks themselves exist only in game 1.26.70, which already has the atlas keys.
+- **Mob variants:** the 26.70 vs 26.60 texture diff adds one mob, the frostbite. Textures used: `textures/entity/frostbite/frostbite.png` and `frostbite_baby.png`. No other new mob sheets in vanilla or in Faithful's branch.
+- **Faithful had no 64× file for** these vanilla item PNGs, and vanilla `item_texture.json` does not reference them (the block items use the terrain keys above): `items/chiseled_packed_ice.png`, `items/chiseled_soulshale.png`, `items/packed_ice_bricks.png`, `items/polished_calcite_bricks.png`, `items/polished_calcite_slab_side.png`, `items/snow_bricks.png`.
+- **UI:** Faithful has 4× sheets for every new UI texture (`c_active_hover`, `c_inactive`, `c_inactive_hover`, `c_inactivehover`, `shield`, `shield_pressed`, `freezing_effect`). No UI gap. `c_*` is referenced from vanilla `ui/inventory_screen.json`.
+
 ## 2026-10-12 — Revert Natural chicken and sea turtle sheets (#81)
 
 - **Issue:** #81. Players disliked the Natural Texture chicken and turtle sheets that landed in #76 and #78.
