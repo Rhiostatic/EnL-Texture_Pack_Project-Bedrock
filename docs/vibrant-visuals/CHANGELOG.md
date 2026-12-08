@@ -1,5 +1,14 @@
 # Changelog
 
+## v26.12.08 — manifest 1.0.29
+
+Gap fill from the official Faithful 64x Release 16 Bedrock pack (CurseForge file `10144190`, `Faithful-64x-Release-16.mcpack`). Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.28` → `1.0.29`. UUIDs unchanged. `pbr` kept. No existing Choice color texture was replaced. `ui/panoramahdr_*` was not added.
+
+- 114 color textures Choice did not have. 103 are vanilla 26.70 paths at 4× the sample-pack size. 11 are Music on the Move paths that are not in bedrock-samples `v1.26.70.26-preview` (disc press block, blank disc, track disc, dyed track disc, three empty disc-press slots).
+- 28 texture sets and `*_mers.tga` maps for the new block, item, entity, and `particle/shelf_mushroom_particle` colors. `format_version` `1.21.30`. UI, GUI, and map icons have no sets. 27 MERS maps were 24-bit and were rewritten as uncompressed 32-bit with alpha 0. `dummy_mers.tga` was already 32-bit and was copied unchanged.
+- `textures_list.json` gained 142 rows (114 colors and 28 MERS paths).
+- Choice's `terrain_texture.json` already had the Deep Freeze keys. No new vanilla key was missing from that partial override. Music on the Move keys are not in the 1.26.70 samples atlas.
+
 ## v26.12.08 — manifest 1.0.28
 
 Display name dropped the `a` (`v26.12.08a` → `v26.12.08 Choice Textures`). Header and module version `1.0.27` → `1.0.28` so Minecraft treats it as a new revision. UUIDs unchanged. No texture changes.
