@@ -12,6 +12,10 @@ Pack path: `development_resource_packs/Choice Textures_rp/`
 3. Credit licenses stay under `credits/` (do not edit Faithful `LICENSE.txt`).
 4. Vibrant Visuals PBR maps (`_mer` / `_mers` / `_normal` / `_heightmap`) are added only in the phase that calls for them, and that phase must log source and provenance here. Do not import those maps while filling color holes. Education Edition stays out. Generated block `.texture_set.json` files are pack config, not art imports; see 2026-11-13.
 
+## 2026-12-08 — Display name, no art
+
+- **Pack rev:** display `v26.12.08a Choice Textures` → `v26.12.08 Choice Textures`. Manifest header and module `1.0.27` → `1.0.28`. UUIDs unchanged. No texture files changed.
+
 ## 2026-12-08 — Deep Freeze Vibrant Visuals maps (Faithful 64x Release 16)
 
 - **Follows** the color import in the section below (PR #88, now on main). This entry is the MERS half that #88 left for this fork.

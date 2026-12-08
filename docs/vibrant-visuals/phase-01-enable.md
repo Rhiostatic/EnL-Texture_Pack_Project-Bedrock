@@ -8,8 +8,8 @@ Vanilla baseline for texture-set counts: Mojang `bedrock-samples` tag **v1.26.60
 
 | File | Role |
 |---|---|
-| `development_resource_packs/Choice Textures_rp/manifest.json` | `pbr` capability, `min_engine_version` `[1, 21, 120]`, version `[1, 0, 27]`, `product_type` `addon` |
-| `texts/en_US.lang` | `pack.name=v26.12.08a Choice Textures`. Description unchanged: "An EnL Studios blend of Texture Packs." No other lang file defines `pack.name`. |
+| `development_resource_packs/Choice Textures_rp/manifest.json` | `pbr` capability, `min_engine_version` `[1, 21, 120]`, version `[1, 0, 28]`, `product_type` `addon` |
+| `texts/en_US.lang` | `pack.name=v26.12.08 Choice Textures`. Description unchanged: "An EnL Studios blend of Texture Packs." No other lang file defines `pack.name`. |
 | `pbr/global.json` | Fallback MERS when a texture set does not supply it |
 | `textures/blocks/**/*.texture_set.json` | 1,284 uniform sets, plus Faithful image-MERS sets for Deep Freeze (including jukebox side/top) |
 | `tools/choice_vv/generate_block_texture_sets.py` | Re-runnable generator |

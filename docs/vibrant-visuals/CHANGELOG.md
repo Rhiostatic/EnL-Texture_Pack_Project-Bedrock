@@ -1,5 +1,9 @@
 # Changelog
 
+## v26.12.08 — manifest 1.0.28
+
+Display name dropped the `a` (`v26.12.08a` → `v26.12.08 Choice Textures`). Header and module version `1.0.27` → `1.0.28` so Minecraft treats it as a new revision. UUIDs unchanged. No texture changes.
+
 ## v26.12.08a — manifest 1.0.27
 
 Merged main after Deep Freeze (#88, `82dcd83d`). Main was `1.0.26` and `v26.12.08 Choice Textures`. This fork is `1.0.27` / `v26.12.08a Choice Textures`. UUIDs unchanged. `pbr` and `min_engine_version` `[1, 21, 120]` kept. The only manifest conflict was the patch number (`1.0.25` vs `1.0.26`).
