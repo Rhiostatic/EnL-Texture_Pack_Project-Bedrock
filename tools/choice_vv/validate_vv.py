@@ -109,11 +109,11 @@ def check_manifest() -> None:
     header = data.get("header", {})
     if header.get("min_engine_version") != [1, 21, 120]:
         fail(f"min_engine_version is {header.get('min_engine_version')}, expected [1, 21, 120]")
-    if header.get("version") != [1, 0, 28]:
+    if header.get("version") != [1, 0, 29]:
         fail(f"header version is {header.get('version')}")
     modules = data.get("modules") or []
-    if not modules or modules[0].get("version") != [1, 0, 28]:
-        fail("module version is not [1, 0, 28]")
+    if not modules or modules[0].get("version") != [1, 0, 29]:
+        fail("module version is not [1, 0, 29]")
     if header.get("uuid") != "c7eb999a-07ec-4fc9-b41a-4bc952734511":
         fail("header uuid changed")
     if modules and modules[0].get("uuid") != "64319acf-204b-4f5c-89ef-38f8d23f2598":
