@@ -2,7 +2,7 @@
 
 Nothing in this change was loaded on a PS5 or in a Realm. `tools/choice_vv/validate_vv.py` only checks JSON. Do this pass before treating VV as done.
 
-Pack on this branch: manifest `1.0.27`, `pack.name` `v26.12.08a Choice Textures`. Build the mcpack from the branch when you test. Apply Choice on the Realm as the base pack. Other packs can stay above it for the last check.
+Pack: manifest `1.0.28`, `pack.name` `v26.12.08 Choice Textures`. Build the mcpack from the branch when you test. Apply Choice on the Realm as the base pack. Other packs can stay above it for the last check.
 
 ## First
 
