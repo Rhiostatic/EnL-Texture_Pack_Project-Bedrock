@@ -8,7 +8,7 @@ With this pack above another pack, mobs use Choice's mob art, the clock and comp
 
 It does not need Choice Textures enabled. Choice has no mob client-entity files, no mob geometry, and no mob render controllers, so this pack does not ship those either. Mobs use vanilla geometry unless a pack below replaces the client entity.
 
-Display name: `v26.11.15 Choice Mobs & UI`. Manifest `1.0.0`. `min_engine_version` `[1, 21, 30]` (Choice's non-Vibrant Visuals value). `metadata.product_type` is `addon`. No `pbr` capability.
+Display name: `v26.12.08 Choice Mobs & UI`. Manifest `1.0.1` (was `1.0.0`; UUIDs unchanged). `min_engine_version` `[1, 21, 30]` (Choice's non-Vibrant Visuals value). `metadata.product_type` is `addon`. No `pbr` capability.
 
 Art sources: [`credits/SOURCES.md`](credits/SOURCES.md). The Natural animal sheets are private Marketplace art. Do not publish this pack as a GitHub Release.
 
@@ -51,11 +51,11 @@ AE also references `textures/entity/iron_golem/cracked_none`, `textures/entity/x
 
 Copied from Choice Textures. Nothing here was redrawn.
 
-- **Mobs** under `textures/entity/`: animals, monsters, villagers, the wandering trader, illagers, iron/snow/copper golems, bosses (ender dragon, wither, warden), tamed variants, babies, and the other creature sheets Choice ships. 551 files (463 PNG, 88 TGA).
+- **Mobs** under `textures/entity/`: animals, monsters, villagers, the wandering trader, illagers, iron/snow/copper golems, bosses (ender dragon, wither, warden), the frostbite and its baby, tamed variants, babies, and the other creature sheets Choice ships. 553 files (465 PNG, 88 TGA).
 - **Mob tack** that lives on the mob, not in the inventory icon: `horse/` and `horse2/` armor, llama decor, nautilus armor, happy-ghast `harness/`, and `saddle.png` / `saddle_v2.png`. Wolf armor or collar sheets are included only when Choice put them in `textures/entity/wolf/`.
 - **Clock and compass:** `textures/items/clock_item.png` (one 32×32 frame; Choice does not ship a multi-frame clock strip), `compass_item.png`, `lodestonecompass_item.png`, `recovery_compass_item.png`, and the three atlases `compass_atlas.png`, `lodestonecompass_atlas.png`, `recovery_compass_atlas.png` (each 32×1024, 32 frames). Bedrock samples those atlas paths itself. Choice has no `item_texture.json`, and a partial one would replace the whole item atlas and hide the other pack's items, so this pack does not add one. Choice's `flipbook_textures.json` and `terrain_texture.json` are block animations and block tiles only, so they are not copied either. A lower pack that points the clock or compass at different filenames will keep its own art.
-- **UI:** all of `textures/ui/` (1233 PNG, 12 nineslice JSON) and `font/` (`default8.png`, `ascii_sga.png`, `font_metadata.json`). Choice does not ship a `ui/` screen-definition folder or `textures/gui/`. `font_metadata.json` is the same file Choice ships; it names `font/minecraft-ten` and `font/smooth/smooth_`, which are not files in Choice.
-- `pack_icon.png`, `texts/languages.json`, and a `textures/textures_list.json` trimmed to the textures this pack actually contains (1790 paths). Two UI sheets (`textures/ui/hanging_sign_poplar`, `textures/ui/poplar_sign`) were not in Choice's preload list; they are in this one because the PNGs are part of Choice's UI.
+- **UI:** all of `textures/ui/` (1240 PNG, 12 nineslice JSON) and `font/` (`default8.png`, `ascii_sga.png`, `font_metadata.json`). The 26.70 additions are `freezing_effect.png`, `shield.png`, `shield_pressed.png` (the HUD shield icon, not the held-item shield), `c_active_hover.png`, `c_inactive.png`, `c_inactive_hover.png`, and `c_inactivehover.png`. `panorama_0.png` through `panorama_5.png` were replaced with Choice's Deep Freeze sheets so the old menu backgrounds do not cover them. Choice does not ship a `ui/` screen-definition folder or `textures/gui/`. `font_metadata.json` is the same file Choice ships; it names `font/minecraft-ten` and `font/smooth/smooth_`, which are not files in Choice.
+- `pack_icon.png`, `texts/languages.json`, and a `textures/textures_list.json` trimmed to the textures this pack actually contains (1799 paths). Two UI sheets (`textures/ui/hanging_sign_poplar`, `textures/ui/poplar_sign`) were not in Choice's preload list; they are in this one because the PNGs are part of Choice's UI.
 
 ## What is left out
 

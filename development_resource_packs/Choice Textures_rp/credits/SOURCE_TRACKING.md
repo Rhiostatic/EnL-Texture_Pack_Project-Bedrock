@@ -33,6 +33,7 @@ Pack path: `development_resource_packs/Choice Textures_rp/`
 - Copied, unchanged, from this pack: mob sheets under `textures/entity/` (animals, monsters, villagers, wandering trader, illagers, golems, bosses, babies, tames, horse/llama/nautilus tack, saddles, happy-ghast harness), the clock and compass item/atlas PNGs, all of `textures/ui/`, and `font/`.
 - Left out on purpose: spawn eggs (`spawn_egg_*` and legacy `egg_*`), blocks, other items, boats, chests, signs, banners, shields, and this pack's `terrain_texture.json` / `flipbook_textures.json` / block sheets.
 - Art sources are the Choice sheets that were copied. Most animal sheets are **Natural Texture Pack 1.0.89** (Minecraft Marketplace, private). Do not publish Choice Mobs & UI as a GitHub Release. Faithful 64x r14 mob sheets keep the unmodified license at `Choice_Mobs_UI/credits/faithful64/LICENSE.txt`. Full include/exclude list: `Choice_Mobs_UI/README.md` and `Choice_Mobs_UI/credits/SOURCES.md`.
+- **2026-12-08 follow-up** (overlay manifest `1.0.0` → `1.0.1`, display `v26.12.08 Choice Mobs & UI`, UUIDs unchanged): copied the Faithful 64x Release 16 frostbite sheets (`frostbite.png`, `frostbite_baby.png`) and the 26.70 UI (`freezing_effect`, `shield`, `shield_pressed`, the four `c_*` icons, and replaced `panorama_0`–`5`). Did not copy the frostbite spawn egg, block or item sheets, the freezing particle, or `terrain_texture.json`.
 
 ## 2026-10-12 — Revert Natural chicken and sea turtle sheets (#81)
 
