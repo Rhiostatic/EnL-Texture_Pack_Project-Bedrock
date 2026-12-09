@@ -1,0 +1,122 @@
+# Lighting test — manifest 1.0.30
+
+PS5 pass on Choice `1.0.29` with Vibrant Visuals, Performance preset, low shadows:
+
+- Noon: neon lime grass, block tops clipped flat, crimson nylium solid red, stone bricks tinted blue-gray. Browns fine. Sky fine.
+- Sunrise: sky and horizon blow out toward white. Ground and ocean stay near black and muddy brown with the sun up. Sunrise light is deep orange.
+- Night near peak moon: heavy teal/cyan. Clouds glow bright blue, brighter than the ground. Tree canopies crush to black. Overall darkness is acceptable.
+
+This is a test of sun, moon, and one color grade. It is not phase 5 (per-biome grades) and it does not add atmosphere, fog, water, or cubemaps. Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.29` → `1.0.30`. UUIDs and `pbr` unchanged.
+
+Schema checked against the stable Learn pages on 2026-12-09, and against `bedrock-samples` tag **v1.26.60.5** (the same tag phase 2 copied):
+
+- [Color grading and tone mapping](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/colorgradingtonemappingcustomization?view=minecraft-bedrock-stable)
+- [Biome customization](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/biomecustomization?view=minecraft-bedrock-stable)
+- [Light sources](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/lightingcustomization?view=minecraft-bedrock-stable)
+- [Atmospheric effects](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/atmosphericscustomization?view=minecraft-bedrock-stable)
+
+Nothing here was loaded on a PS5. `tools/choice_vv/validate_vv.py` only checks JSON.
+
+## Color grading
+
+New file: `color_grading/color_grading.json`.
+
+`format_version` is `"1.21.90"`, object `minecraft:color_grading_settings`, identifier `choice:default_color_grading`. Vanilla's `color_grading/color_grading.json` at v1.26.60.5 uses that same format version and object. The stable page also shows a `"1.21.40"` sample that has no temperature block. Temperature was added in 1.21.90, and this file sets temperature, so 1.21.90 is the matching version. No newer `format_version` is printed on the stable page.
+
+Since Bedrock 1.21.90, a file named `color_grading.json` does **not** replace a biome that already names a color grading identifier. The 78 overworld client biomes from phase 2 all named a `minecraft:` grade. Each of those values is now `choice:default_color_grading`. Atmosphere, fog, and water identifiers were not touched.
+
+Five Nether client biomes were not in the pack. Vanilla points all five at `minecraft:default_color_grading` (crimson forest, warped forest, soul sand valley, basalt deltas, nether wastes / `hell`). They are copied from v1.26.60.5 with only `color_grading_identifier` changed. `lighting_identifier` stays `minecraft:nether_lighting`, so the Nether sun and moon stay vanilla white. Crimson nylium gets this grade. The copy is the whole vanilla file, so a later vanilla biome component stays hidden until these five are recopied. Same caveat phase 2 already has for the overworld copies.
+
+Ice spikes, mushroom fields, pale garden, and the End are still not copied. They keep vanilla grading.
+
+Tone mapping operators do not blend. Every biome this pack ships uses this one operator. Crossing into a biome that still uses vanilla grading is the case the Learn page says will not blend.
+
+### Before (vanilla `minecraft:default_color_grading`)
+
+| Field | Vanilla |
+|---|---|
+| Midtone contrast | `[1.15, 1.15, 1.15]` |
+| Midtone gain | `[1.0, 1.0, 1.0]` |
+| Midtone gamma | `[2.2, 2.2, 2.2]` |
+| Midtone offset | `[0.0, 0.0, 0.0]` |
+| Midtone saturation | `[1.05, 1.05, 1.05]` |
+| Shadows | not set |
+| Temperature | enabled, `6500`, `color_temperature` |
+| Tone map | `generic` |
+
+The other vanilla grade files (warmish, desert, cold, and the rest) use the same midtone numbers and omit `tone_mapping`. They differ by temperature. Desert is `4400`. Warmish is `4800`. Roofed forest matches the default `6500`. Pointing those biomes at this one file drops the warmer temperatures. That is a test tradeoff of a single grade, not a separate artistic pass.
+
+`generic` is the operator the Learn page says keeps more hue in bright pixels. That matches neon grass and solid crimson at noon. `hable` is a filmic curve with a highlight shoulder. The page says creators cannot edit the curve. `aces` is the other filmic option. This test uses `hable`.
+
+### After
+
+| Field | Choice | Why |
+|---|---|---|
+| Midtone contrast | `[1.0, 1.0, 1.0]` | `1.0` is no contrast change. Vanilla `1.15` brightens highlights and darkens shadows. |
+| Midtone gain | `[1.0, 1.0, 1.0]` | Unchanged. Neutral. |
+| Midtone gamma | `[2.2, 2.2, 2.2]` | Documented standard gamma. Lower than `2.2` darkens the image, so this stays. |
+| Midtone offset | `[0.0, 0.0, 0.0]` | Unchanged. Neutral. |
+| Midtone saturation | `[0.88, 0.88, 0.88]` | Inside the requested `0.85–0.9`. Vanilla was `1.05`. |
+| Shadows enabled | `true` | Required or the shadow block does nothing. |
+| `shadowsMax` | `0.5` | Pixels under half the scene's average luminance. Range on the schema is `0.1–1.0`. |
+| Shadow offset | `[0.03, 0.03, 0.03]` | Small additive lift. Stronger on dark pixels than bright ones. |
+| Shadow contrast, gain, gamma, saturation | same as midtones | So the shadow band does not re-saturate. |
+| Highlights | not set | Rolloff is the tone mapper, not a second grade. |
+| Temperature | enabled, `6500`, `color_temperature` | Same as vanilla default. Daylight, not a new tint. |
+| Tone map | `hable` | Filmic shoulder, instead of `generic`. |
+
+## Sun illuminance
+
+Peak keys `0.000000`, `0.050000`, `0.950000`, `1.000000`. Near-horizon keys are unchanged (`0.282000` = `1`, `0.291500` = `0.01`, `0.292000` = `0`, `0.709000` = `0`, `0.719000` = `1`).
+
+| File | Before | After |
+|---|---|---|
+| `global`, `warmish`, `mesa`, `desert`, `swampland`, `mangrove_swamp` | `100` | `75` |
+| `roofed_forest` | `70` | `52.5` |
+
+`75` is the middle of the requested `70–80`. Dark forest stays proportional: `70 * 75/100 = 52.5`. These files use a 0–100 curve, not the textbook lux figure. `75` is 75 on that curve.
+
+## Sun color
+
+Noon (`1.000000`) stays the phase 2 value `[255, 223, 204]`. Pink keys stay vanilla. Orange and gold keys move to peach. The gold keys are included because `0.801062` and `0.140811` are the colors sampled while sun illuminance is high around sunrise and late day. Leaving them at `[255, 173, 81]` would keep a deep orange sun after the pure-orange keys were softened.
+
+| Key | Before | After | Left as |
+|---|---|---|---|
+| `0.140811` | 255, 173, 81 | **255, 220, 186** | morning gold → light peach |
+| `0.216944` | 255, 155, 82 | **255, 214, 176** | gold → light peach |
+| `0.242908` | 255, 127, 0 | **255, 208, 170** | sunset orange → peach |
+| `0.269504` | 255, 127, 0 | **255, 208, 170** | sunset orange → peach |
+| `0.314561` | 255, 154, 154 | 255, 154, 154 | pink, unchanged |
+| `0.506998` | 255, 105, 0 | **255, 196, 158** | deep orange → peach. Sun illuminance is ~0 here, so this key mainly tints the blend into sunrise. |
+| `0.717949` | 255, 133, 133 | 255, 133, 133 | pink, unchanged. The sun turns on just after `0.709`. |
+| `0.801062` | 255, 173, 81 | **255, 220, 186** | sunrise gold → light peach |
+| `1.000000` | 255, 223, 204 | 255, 223, 204 | noon, unchanged |
+
+Same table on all seven lighting files.
+
+## Moon
+
+Peak keys `0.225000` and `0.735000`. Off keys stay `0` (`0.000000`, `0.200000`, `0.750000`, `1.000000`).
+
+| | Before | After |
+|---|---|---|
+| Peak illuminance, every file including roofed forest | `0.4` | `1.2` |
+| `global`, `swampland`, `roofed_forest` color | 163, 182, 255 | **190, 200, 225** |
+| `warmish`, `mesa`, `mangrove_swamp` color | 88, 129, 255 | **190, 200, 225** |
+| `desert` color | 62, 108, 255 | **190, 200, 225** |
+
+`1.2` is the middle of the requested `1.0–1.5`. The color is the requested blue-gray. Roofed forest's dimming stays on the sun, not the moon.
+
+## What was not changed
+
+`lighting/global.json` ambient is already `#FFFFFF` at `0.02`. There is no blue ambient tint to remove. `sky.intensity` stays `1.0`. Lowering it darkens shadows, and canopies are already crushed. End flash, emissive desaturation, and orbital offset stay vanilla.
+
+No `atmospherics/` file. The documented fields are horizon blend stops, Rayleigh strength, sun and moon Mie strength, sun glare shape, and sky zenith and horizon colors. There is no cloud-brightness control. Vanilla `moon_mie_strength` is already `0`. Noon sky zenith in the vanilla default atmosphere is `[103, 130, 170]`, which is the likely source of blue-gray stone at noon, but the sky itself was fine, so those colors were left alone. Clouds are cubemaps, a separate folder, and this test does not add one.
+
+## Unsure
+
+- Shadow offset `0.03` and `shadowsMax` `0.5` are inside the documented ranges. Vanilla does not ship a shadows block, and offset is multiplied by average scene luminance before it is added. How large `0.03` looks in game was not measured.
+- The prose schema limits `highlightsMin` to `1.0–4.0`. The deferred-rendering reference says `1–20`. This file does not set highlights, so that disagreement is unused.
+- Biome-specific vanilla grades omit `tone_mapping`. Whether an omitted operator means `generic` or some other engine default is not stated. This file sets `hable` explicitly.
+- A pack file that reused the identifier `minecraft:default_color_grading` might override vanilla's definition without editing biomes. The bedrock.dev color-grading page says the same identifier, highest pack wins. The Learn biome page says a global filename loses to any biome that names its own identifier, and that you assign your own namespace on the client biome. This test follows the Learn page. It is not proven on PS5 which reading the client actually uses.
+- `hable` versus `aces` is a choice of two legal filmic operators. Neither has editable parameters.

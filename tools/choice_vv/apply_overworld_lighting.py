@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Copy vanilla overworld lighting into Choice and warm the noon sun one step.
+"""Copy vanilla overworld lighting into Choice and apply the 1.0.30 test.
 
 Reads Mojang bedrock-samples lighting JSON and client biomes, then writes:
 
-- lighting/*.json with the same numbers, except the shared noon sun color and
-  a choice: identifier
-- biomes/*.client_biome.json copied in full, with only lighting_identifier
-  retargeted at those choice: ids
+- lighting/*.json with a choice: identifier, the warmed noon sun, the peach
+  sunrise and sunset colors, the lower peak sun illuminance, and the paler
+  brighter moon from docs/vibrant-visuals/lighting-test-1.0.30.md
+- biomes/*.client_biome.json copied in full, with lighting_identifier
+  retargeted at those choice: ids and color_grading_identifier set to
+  choice:default_color_grading
 
-Biomes on ice, mushroom, pale garden, nether, or end lighting are not copied.
-Those presets do not use the shared warm-white noon, and this phase does not
-restyle them.
+Biomes on ice, mushroom, pale garden, or end lighting are not copied.
+Nether biomes that use minecraft:default_color_grading are copied with only
+the color grading identifier changed. Their lighting stays minecraft:nether_lighting.
+
+The script checks that each written biome differs from vanilla only in those
+identifiers. It refuses to write if that check fails.
 
     python3 tools/choice_vv/apply_overworld_lighting.py \\
         --lighting-dir /path/to/bedrock-samples/resource_pack/lighting \\
@@ -24,10 +29,21 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
-from constants import CHOICE_NOON_SUN, LIGHTING_FILES, VANILLA_NOON_SUN, VANILLA_TAG
+from constants import (
+    CHOICE_MOON_COLOR,
+    CHOICE_NOON_SUN,
+    CHOICE_SUN_COLORS,
+    COLOR_GRADING_ID,
+    LIGHTING_FILES,
+    VANILLA_MOON_COLOR,
+    VANILLA_NOON_SUN,
+    VANILLA_SUN_COLORS,
+    VANILLA_TAG,
+)
 
 REPO = Path(__file__).resolve().parents[2]
 PACK = REPO / "development_resource_packs" / "Choice Textures_rp"
@@ -38,6 +54,49 @@ def replace_once(text: str, old: str, new: str, label: str) -> str:
     if count != 1:
         raise SystemExit(f"{label}: expected one {old!r}, found {count}")
     return text.replace(old, new, 1)
+
+
+def array_forms(rgb: list) -> tuple[str, str]:
+    tight = "[" + ", ".join(str(n) for n in rgb) + "]"
+    spaced = "[ " + ", ".join(str(n) for n in rgb) + " ]"
+    return tight, spaced
+
+
+def replace_color_array(text: str, old: list, new: list, label: str, expected: int) -> str:
+    old_tight, old_spaced = array_forms(old)
+    new_tight, new_spaced = array_forms(new)
+    found = text.count(old_tight) + text.count(old_spaced)
+    if found != expected:
+        raise SystemExit(f"{label}: expected {expected} of {old}, found {found}")
+    return text.replace(old_spaced, new_spaced).replace(old_tight, new_tight)
+
+
+def apply_lighting_test(text: str, filename: str) -> str:
+    """Apply the 1.0.30 sun, sunrise, and moon edits on top of a vanilla file."""
+    if filename == "roofed_forest_lighting.json":
+        if text.count("70.0") != 4:
+            raise SystemExit(f"{filename}: expected four 70.0 sun peaks")
+        text = text.replace("70.0", "52.5")
+    else:
+        if text.count("100.0") != 4:
+            raise SystemExit(f"{filename}: expected four 100.0 sun peaks")
+        text = text.replace("100.0", "75.0")
+    peaks = len(re.findall(r"(?<![\d.])0\.4(?![\d])", text))
+    if peaks != 2:
+        raise SystemExit(f"{filename}: expected two 0.4 moon peaks, found {peaks}")
+    text = re.sub(r"(?<![\d.])0\.4(?![\d])", "1.2", text)
+    for key, vanilla in VANILLA_SUN_COLORS.items():
+        choice = CHOICE_SUN_COLORS[key]
+        if vanilla == choice or vanilla == VANILLA_NOON_SUN:
+            continue
+        # Each replaced color occurs once or twice. Count is checked inside.
+        expected = sum(1 for item in VANILLA_SUN_COLORS.values() if item == vanilla)
+        # Only replace the first time we see this vanilla color.
+        if text.count(array_forms(vanilla)[0]) + text.count(array_forms(vanilla)[1]) == 0:
+            continue
+        text = replace_color_array(text, vanilla, choice, f"{filename} sun {key}", expected)
+    text = replace_color_array(text, VANILLA_MOON_COLOR[filename], CHOICE_MOON_COLOR, f"{filename} moon", 2)
+    return text
 
 
 def warm_noon_color(text: str, label: str) -> str:
@@ -77,6 +136,7 @@ def apply_lighting(lighting_dir: Path, dest_dir: Path) -> list[str]:
         text = source.read_text(encoding="utf-8")
         text = replace_once(text, f'"identifier": "{old_id}"', f'"identifier": "{new_id}"', filename)
         text = warm_noon_color(text, filename)
+        text = apply_lighting_test(text, filename)
         data = json.loads(text)
         if data["minecraft:lighting_settings"]["description"]["identifier"] != new_id:
             raise SystemExit(f"{filename}: identifier was not updated")
@@ -88,12 +148,30 @@ def apply_lighting(lighting_dir: Path, dest_dir: Path) -> list[str]:
     return written
 
 
-def lighting_id(data: dict) -> str | None:
+def component_id(data: dict, component: str, field: str) -> str | None:
     components = data["minecraft:client_biome"]["components"]
-    block = components.get("minecraft:lighting_identifier")
+    block = components.get(component)
     if not block:
         return None
-    return block.get("lighting_identifier")
+    return block.get(field)
+
+
+def lighting_id(data: dict) -> str | None:
+    return component_id(data, "minecraft:lighting_identifier", "lighting_identifier")
+
+
+def color_grading_id(data: dict) -> str | None:
+    return component_id(data, "minecraft:color_grading_identifier", "color_grading_identifier")
+
+
+GRADING_VALUE = re.compile(r'("color_grading_identifier": ")minecraft:[A-Za-z0-9_]+(")')
+
+
+def retarget_color_grading(text: str, label: str) -> str:
+    found = GRADING_VALUE.findall(text)
+    if len(found) != 1:
+        raise SystemExit(f"{label}: expected one color grading value, found {len(found)}")
+    return GRADING_VALUE.sub(rf'\1{COLOR_GRADING_ID}\2', text, count=1)
 
 
 def apply_biomes(biomes_dir: Path, dest_dir: Path) -> list[str]:
@@ -104,21 +182,31 @@ def apply_biomes(biomes_dir: Path, dest_dir: Path) -> list[str]:
         original = source.read_text(encoding="utf-8")
         data = json.loads(original)
         current = lighting_id(data)
-        if current not in id_map:
+        grading = color_grading_id(data)
+        text = original
+        new_lighting = None
+        if current in id_map:
+            new_lighting = id_map[current]
+            needle = f'"lighting_identifier": "{current}"'
+            text = replace_once(text, needle, f'"lighting_identifier": "{new_lighting}"', source.name)
+        elif grading != "minecraft:default_color_grading":
             continue
-        new_id = id_map[current]
-        needle = f'"lighting_identifier": "{current}"'
-        text = replace_once(original, needle, f'"lighting_identifier": "{new_id}"', source.name)
+        grading_changed = bool(grading and grading.startswith("minecraft:"))
+        if grading_changed:
+            text = retarget_color_grading(text, source.name)
         updated = json.loads(text)
-        # Put the vanilla id back in a copy of the parsed update and compare.
         check = json.loads(text)
-        check["minecraft:client_biome"]["components"]["minecraft:lighting_identifier"][
-            "lighting_identifier"
-        ] = current
+        components = check["minecraft:client_biome"]["components"]
+        if new_lighting is not None:
+            components["minecraft:lighting_identifier"]["lighting_identifier"] = current
+        if grading_changed:
+            components["minecraft:color_grading_identifier"]["color_grading_identifier"] = grading
         if check != data:
-            raise SystemExit(f"{source.name}: biome JSON changed besides lighting_identifier")
-        if lighting_id(updated) != new_id:
+            raise SystemExit(f"{source.name}: biome JSON changed besides lighting and color grading")
+        if new_lighting is not None and lighting_id(updated) != new_lighting:
             raise SystemExit(f"{source.name}: lighting identifier was not updated")
+        if grading_changed and color_grading_id(updated) != COLOR_GRADING_ID:
+            raise SystemExit(f"{source.name}: color grading identifier was not updated")
         (dest_dir / source.name).write_text(text, encoding="utf-8")
         written.append(source.name)
     if not written:

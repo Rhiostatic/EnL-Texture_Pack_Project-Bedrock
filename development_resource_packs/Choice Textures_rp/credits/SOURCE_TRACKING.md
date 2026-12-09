@@ -12,6 +12,13 @@ Pack path: `development_resource_packs/Choice Textures_rp/`
 3. Credit licenses stay under `credits/` (do not edit Faithful `LICENSE.txt`).
 4. Vibrant Visuals PBR maps (`_mer` / `_mers` / `_normal` / `_heightmap`) are added only in the phase that calls for them, and that phase must log source and provenance here. Do not import those maps while filling color holes. Education Edition stays out. Generated block `.texture_set.json` files are pack config, not art imports; see 2026-11-13.
 
+## 2026-12-09 — Vibrant Visuals lighting test (no art)
+
+- **Not an art fill.** No color PNG/TGA was replaced. No `_mer` / `_mers` / `_normal` / `_heightmap` images were added. No atmospherics, fog, water, or cubemap JSON.
+- **Pack rev:** display stays `v26.12.08 Choice Textures`. Manifest header and module `1.0.29` → `1.0.30`. UUIDs unchanged. `pbr` kept. `min_engine_version` stays `[1, 21, 120]`.
+- **JSON:** `color_grading/color_grading.json` (`format_version` `1.21.90`, identifier `choice:default_color_grading`, tone map `hable`). Sun peak illuminance `100` → `75` (`roofed_forest` `70` → `52.5`). Sunrise and sunset sun colors move to peach. Moon peak `0.4` → `1.2`, color `[190, 200, 225]`. The 78 phase 2 client biomes point at the new grade. Five Nether client biomes are copied from bedrock-samples `v1.26.60.5` with only `color_grading_identifier` changed; their lighting stays `minecraft:nether_lighting`.
+- **Docs:** `docs/vibrant-visuals/lighting-test-1.0.30.md`. Those files are outside the pack and are not in the `.mcpack`.
+
 ## 2026-12-08 — Bedrock 26.70 gap fill from Faithful 64x Release 16 (official)
 
 - **Rule:** holes only. If Choice already had the color file, it stayed, including where Faithful R16 changed the art. Education Edition stays out (`border`, `build_allow`, `build_deny`, `book_portfolio`, chalkboards, `spawn_egg_agent`, `entity/agent`, NPC sheets). The legacy `spawn_egg.png` / `spawn_egg_overlay.png` pair removed on 2026-09-30 stays removed. No `ui/panoramahdr_*` and no `environment/sun_vv`.

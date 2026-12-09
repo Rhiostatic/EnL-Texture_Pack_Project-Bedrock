@@ -13,7 +13,7 @@ Microsoft's [Vibrant Visuals resource packs](https://learn.microsoft.com/en-us/m
 
 Choice does both. `metadata.product_type` stays `addon`. Manifest `format_version` stays `2` (the Learn snippet uses `1` as a short example; Choice was already on format 2).
 
-PBR surface data is a [texture set](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/texturesetsreference/texturesetsconcepts/texturesetsintroduction?view=minecraft-bedrock-stable). Lighting is separate JSON under `lighting/` and `pbr/`. See the phase 1 and phase 2 docs for the files Choice actually ships.
+PBR surface data is a [texture set](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/texturesetsreference/texturesetsconcepts/texturesetsintroduction?view=minecraft-bedrock-stable). Lighting is separate JSON under `lighting/` and `pbr/`. See the phase 1 and phase 2 docs for the files Choice actually ships. Manifest 1.0.30 adds one color grade; the before/after numbers are in [the lighting test](lighting-test-1.0.30.md).
 
 ## How texture sets stack
 
