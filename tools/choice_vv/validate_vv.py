@@ -18,6 +18,11 @@ from constants import (
     CHOICE_MOON_PEAK,
     CHOICE_NOON_SUN,
     CHOICE_ROOFED_SUN_PEAK,
+    ATMOSPHERE_FILE,
+    ATMOSPHERE_FORMAT,
+    ATMOSPHERE_ID,
+    CHOICE_SKY_HORIZON,
+    CHOICE_SKY_ZENITH,
     CHOICE_SUN_COLORS,
     CHOICE_SUN_PEAK,
     COLOR_EXTENSIONS,
@@ -36,7 +41,9 @@ from constants import (
     MOON_PEAK_KEYS,
     NETHER_GRADING_BIOMES,
     NETHER_LIGHTING_ID,
+    SHADOW_CONTRAST,
     SHADOW_OFFSET,
+    SHADOW_SATURATION,
     SHADOWS_MAX,
     SUN_LOW_ILLUMINANCE,
     SUN_PEAK_KEYS,
@@ -146,11 +153,11 @@ def check_manifest() -> None:
     header = data.get("header", {})
     if header.get("min_engine_version") != [1, 21, 120]:
         fail(f"min_engine_version is {header.get('min_engine_version')}, expected [1, 21, 120]")
-    if header.get("version") != [1, 0, 30]:
+    if header.get("version") != [1, 0, 31]:
         fail(f"header version is {header.get('version')}")
     modules = data.get("modules") or []
-    if not modules or modules[0].get("version") != [1, 0, 30]:
-        fail("module version is not [1, 0, 30]")
+    if not modules or modules[0].get("version") != [1, 0, 31]:
+        fail("module version is not [1, 0, 31]")
     if header.get("uuid") != "c7eb999a-07ec-4fc9-b41a-4bc952734511":
         fail("header uuid changed")
     if modules and modules[0].get("uuid") != "64319acf-204b-4f5c-89ef-38f8d23f2598":
@@ -361,13 +368,19 @@ def check_biomes() -> None:
                 fail(f"{name}: lighting_identifier {lighting}")
         elif lighting not in allowed_lighting:
             fail(f"{name}: lighting_identifier {lighting}")
-        # Atmosphere, water, and fog stay on vanilla. Color grading points at the test file.
+        # Water and fog stay on vanilla. Color grading and, for overworld
+        # biomes, atmosphere point at the test files. Nether keeps its own sky.
         components = biome.get("components") or {}
         grading = (components.get("minecraft:color_grading_identifier") or {}).get("color_grading_identifier")
         if grading != COLOR_GRADING_ID:
             fail(f"{name}: color_grading_identifier {grading}")
+        atmosphere = (components.get("minecraft:atmosphere_identifier") or {}).get("atmosphere_identifier")
+        if name in NETHER_GRADING_BIOMES:
+            if not str(atmosphere).startswith("minecraft:"):
+                fail(f"{name}: nether atmosphere is {atmosphere}")
+        elif atmosphere != ATMOSPHERE_ID:
+            fail(f"{name}: atmosphere_identifier {atmosphere}")
         for key, field in (
-            ("minecraft:atmosphere_identifier", "atmosphere_identifier"),
             ("minecraft:water_identifier", "water_identifier"),
             ("minecraft:fog_appearance", "fog_identifier"),
         ):
@@ -411,11 +424,11 @@ def check_color_grading() -> None:
         fail(f"shadowsMax is {shadows.get('shadowsMax')}")
     if not in_range(shadows.get("shadowsMax"), 0.1, 1.0):
         fail("shadowsMax out of documented 0.1-1.0")
-    expect_vec3(shadows.get("contrast"), MIDTONE_CONTRAST, "shadow contrast")
+    expect_vec3(shadows.get("contrast"), SHADOW_CONTRAST, "shadow contrast")
     expect_vec3(shadows.get("gain"), MIDTONE_GAIN, "shadow gain")
     expect_vec3(shadows.get("gamma"), MIDTONE_GAMMA, "shadow gamma")
     expect_vec3(shadows.get("offset"), SHADOW_OFFSET, "shadow offset")
-    expect_vec3(shadows.get("saturation"), MIDTONE_SATURATION, "shadow saturation")
+    expect_vec3(shadows.get("saturation"), SHADOW_SATURATION, "shadow saturation")
     for channel in shadows.get("offset") or []:
         if not in_range(channel, -1.0, 1.0):
             fail("shadow offset out of documented -1 to 1")
@@ -440,8 +453,43 @@ def check_color_grading() -> None:
             fail("saturation out of documented 0-10")
 
 
+def check_atmospherics() -> None:
+    directory = PACK / "atmospherics"
+    if not directory.is_dir():
+        fail("atmospherics/ is missing")
+        return
+    names = sorted(path.name for path in directory.iterdir() if path.is_file())
+    if names != [ATMOSPHERE_FILE]:
+        fail(f"atmospherics files {names}")
+        return
+    data = load_json(directory / ATMOSPHERE_FILE)
+    if not data:
+        return
+    if data.get("format_version") != ATMOSPHERE_FORMAT:
+        fail(f"atmosphere format_version is {data.get('format_version')}")
+    settings = data.get("minecraft:atmosphere_settings")
+    if not isinstance(settings, dict):
+        fail("atmosphere missing minecraft:atmosphere_settings")
+        return
+    ident = (settings.get("description") or {}).get("identifier")
+    if ident != ATMOSPHERE_ID:
+        fail(f"atmosphere identifier is {ident}")
+    zenith = settings.get("sky_zenith_color")
+    horizon = settings.get("sky_horizon_color")
+    if zenith != CHOICE_SKY_ZENITH:
+        fail(f"sky zenith is {zenith}")
+    if horizon != CHOICE_SKY_HORIZON:
+        fail(f"sky horizon is {horizon}")
+    rayleigh = settings.get("rayleigh_strength") or {}
+    if not same_number(rayleigh.get("0.000000"), 10.0) or not same_number(rayleigh.get("1.000000"), 10.0):
+        fail(f"noon rayleigh changed: {rayleigh.get('0.000000')} {rayleigh.get('1.000000')}")
+    moon_mie = settings.get("moon_mie_strength") or {}
+    if not same_number(moon_mie.get("0.0"), 0.0) or not same_number(moon_mie.get("1.0"), 0.0):
+        fail(f"moon mie changed: {moon_mie}")
+
+
 def check_absent_dirs() -> None:
-    for name in ("atmospherics", "fogs", "water", "local_lighting", "cubemaps"):
+    for name in ("fogs", "water", "local_lighting", "cubemaps"):
         path = PACK / name
         if path.exists():
             fail(f"this test must not ship {name}/")
@@ -456,6 +504,7 @@ def main() -> int:
     check_pbr()
     check_lighting()
     check_color_grading()
+    check_atmospherics()
     check_texture_sets()
     check_biomes()
     check_absent_dirs()

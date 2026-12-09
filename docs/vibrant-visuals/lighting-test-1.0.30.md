@@ -1,4 +1,79 @@
-# Lighting test — manifest 1.0.30
+# Lighting test
+
+Manifest **1.0.31** is the current test. The 1.0.30 section below is the previous pass, which Erik loaded on PS5.
+
+## Manifest 1.0.31 — after the PS5 pass
+
+Erik on PS5, Vibrant Visuals, Performance preset, low shadows, pack 1.0.30:
+
+- Noon is much better: natural green grass, red nylium, good browns, water, and wool.
+- Morning is too cool. Grass looks mint/teal, nylium looks dusty mauve, and the light reads flat, like an overcast day.
+- Deepslate on his house looks blue-gray at every time of day. Every Choice deepslate PNG is neutral gray (R=G=B), so the blue is lighting and sky, not the texture.
+- A pink smear at a fixed screen position was already there before 1.0.30. It is not part of this test.
+
+Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.30` → `1.0.31`. UUIDs and `pbr` unchanged. No textures.
+
+### Color grade
+
+`type` is `color_temperature`. On that scale, a higher Kelvin value is warmer and a lower value is cooler. `white_balance` is the inverted scale. Dropping `6500` to `6000` would make the morning cooler, so the temperature stays `6500`.
+
+| Field | 1.0.30 | 1.0.31 |
+|---|---|---|
+| Midtone saturation | `0.88` | `0.92` |
+| Midtone contrast | `1.0` | `1.05` |
+| Midtone gain, gamma, offset | `1.0`, `2.2`, `0.0` | unchanged |
+| Shadow saturation | `0.88` | unchanged |
+| Shadow contrast | `1.0` | unchanged |
+| Shadow offset, `shadowsMax` | `0.03`, `0.5` | unchanged |
+| Temperature | `6500`, `color_temperature` | unchanged |
+| Tone map | `hable` | unchanged |
+
+### Low sun
+
+Noon stays `[255, 223, 204]`. Pink keys stay vanilla. The low-sun keys from 1.0.30 move to one golden color, `[255, 214, 165]`. Same colors on all seven lighting files. Roofed forest sun peaks stay `52.5`.
+
+| Key | 1.0.30 | 1.0.31 |
+|---|---|---|
+| `0.140811` | 255, 220, 186 | **255, 214, 165** |
+| `0.216944` | 255, 214, 176 | **255, 214, 165** |
+| `0.242908` | 255, 208, 170 | **255, 214, 165** |
+| `0.269504` | 255, 208, 170 | **255, 214, 165** |
+| `0.314561` | 255, 154, 154 | unchanged pink |
+| `0.506998` | 255, 196, 158 | **255, 214, 165** |
+| `0.717949` | 255, 133, 133 | unchanged pink |
+| `0.801062` | 255, 220, 186 | **255, 214, 165** |
+| `1.000000` | 255, 223, 204 | unchanged noon |
+
+### Sky
+
+New file: `atmospherics/atmospherics.json`. Copied from bedrock-samples **v1.26.60.5** `resource_pack/atmospherics/atmospherics.json`. `format_version` `"1.21.40"`, object `minecraft:atmosphere_settings`, identifier `choice:default_atmospherics` (vanilla was `minecraft:default_atmospherics`).
+
+Schema: [Atmospheric effects](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/atmosphericscustomization?view=minecraft-bedrock-stable). Fields are horizon blend stops, Rayleigh strength, sun and moon Mie, sun glare shape, sky zenith color, and sky horizon color. There is still no cloud-brightness field.
+
+Only blue-dominant sky colors change. A color changes when blue is strictly the highest channel. Each channel then moves halfway toward that color's own average, so the sky stays blue and warm sunrise colors stay put. Night zenith `[40, 40, 40]` stays. Rayleigh at noon stays `10`. Moon Mie stays `0`.
+
+| Key | Vanilla | 1.0.31 |
+|---|---|---|
+| Zenith `0.000000`, `0.199685`, `0.800315` | 103, 130, 170 | **119, 132, 152** |
+| Zenith `0.352560`, `0.644880` | 40, 40, 40 | unchanged |
+| Horizon `0.000000`, `0.167053`, `0.830049` | 183, 189, 198 | **187, 190, 194** |
+| Horizon `0.361464` | 168, 168, 238 | **180, 180, 215** |
+| Horizon `0.401799`, `0.616996` | 83, 117, 157 | **101, 118, 138** |
+| Horizon `0.654508` | 144, 144, 238 | **160, 160, 207** |
+| Horizon `0.706861` | 223, 187, 237 | **219, 201, 226** |
+| Horizon `0.217114` | 243, 184, 149 | unchanged warm |
+| Horizon `0.239274` | 255, 187, 163 | unchanged warm |
+| Horizon `0.276382` | 136, 108, 108 | unchanged |
+| Horizon `0.748744` | 255, 211, 179 | unchanged warm |
+| Horizon `0.786432` | 226, 213, 191 | unchanged |
+
+The 78 overworld client biomes now point `atmosphere_identifier` at `choice:default_atmospherics`. That replaces vanilla desert, warmish, mesa, swamp, mangrove, and roofed-forest skies as well as the default. Those vanilla files are not identical to the default (sky color, and in some cases horizon color and moon Mie). This test uses one sky, the same way 1.0.30 used one color grade.
+
+The five Nether biomes keep `minecraft:crimson_forest_atmospherics`, `warped_forest`, `soulsand_valley`, `basalt_deltas`, and `hell`. Those skies are not the overworld blue that tints deepslate. Pointing them at this file would put an overworld sky in the Nether.
+
+Rayleigh is still `10` at noon. The Learn page says sun and moon colors also feed the scatter. Some blue on shaded gray can remain from that term. This pass only edits the documented sky color keys.
+
+## Manifest 1.0.30
 
 PS5 pass on Choice `1.0.29` with Vibrant Visuals, Performance preset, low shadows:
 
@@ -15,7 +90,7 @@ Schema checked against the stable Learn pages on 2026-12-09, and against `bedroc
 - [Light sources](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/lightingcustomization?view=minecraft-bedrock-stable)
 - [Atmospheric effects](https://learn.microsoft.com/en-us/minecraft/creator/documents/vibrantvisuals/atmosphericscustomization?view=minecraft-bedrock-stable)
 
-Nothing here was loaded on a PS5. `tools/choice_vv/validate_vv.py` only checks JSON.
+This section was written before the PS5 pass. Erik then loaded 1.0.30; the 1.0.31 notes above are the follow-up. `tools/choice_vv/validate_vv.py` only checks JSON.
 
 ## Color grading
 

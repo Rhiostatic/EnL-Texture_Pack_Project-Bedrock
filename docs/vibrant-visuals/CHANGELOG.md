@@ -1,5 +1,13 @@
 # Changelog
 
+## v26.12.08 — manifest 1.0.31
+
+PS5 follow-up to the 1.0.30 lighting test. Noon was better. Morning was cool and flat, and neutral-gray deepslate picked up a blue cast at every time of day. Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.30` → `1.0.31`. UUIDs unchanged. `pbr` kept. No textures. No `.mcpack` committed. Numbers are in [lighting-test-1.0.30.md](lighting-test-1.0.30.md).
+
+- Midtone saturation `0.88` → `0.92`. Midtone contrast `1.0` → `1.05`. Shadow grade unchanged. Temperature stays `6500` / `color_temperature`. On that type, higher Kelvin is warmer, so `6000` would have cooled the image.
+- Low-sun color keys move to `[255, 214, 165]`. Noon stays `[255, 223, 204]`. Pink keys stay vanilla. Roofed forest sun peak stays `52.5`.
+- `atmospherics/atmospherics.json` copied from bedrock-samples v1.26.60.5. Identifier `choice:default_atmospherics`. Blue-dominant zenith and horizon colors move halfway toward gray. Warm horizon keys, Rayleigh, and Mie stay vanilla. The 78 overworld biomes point at it. Nether atmospheres stay `minecraft:`.
+
 ## v26.12.08 — manifest 1.0.30
 
 Vibrant Visuals lighting test. Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.29` → `1.0.30`. UUIDs unchanged. `pbr` kept. No textures. No `.mcpack` committed. Numbers and the schema notes are in [lighting-test-1.0.30.md](lighting-test-1.0.30.md).

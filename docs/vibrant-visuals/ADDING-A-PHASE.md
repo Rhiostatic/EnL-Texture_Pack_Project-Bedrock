@@ -1,6 +1,6 @@
 # Adding a later phase
 
-Read [the roadmap](ROADMAP.md) and the phase that came before. One phase per PR. Do not add atmosphere, fog, water, or color grading inside a lighting tweak, and do not add MERS images inside a JSON-only phase. The manifest 1.0.30 lighting test is the exception: it ships one color grade with the sun and moon edits. Later phases still split those.
+Read [the roadmap](ROADMAP.md) and the phase that came before. One phase per PR. Do not add atmosphere, fog, water, or color grading inside a lighting tweak, and do not add MERS images inside a JSON-only phase. The manifest 1.0.30 lighting test, and the 1.0.31 follow-up that adds one atmosphere file, are the exception. Later phases still split those.
 
 ## New JSON (lighting, fog, water, grading)
 

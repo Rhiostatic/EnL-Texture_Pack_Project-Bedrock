@@ -7,12 +7,14 @@ Reads Mojang bedrock-samples lighting JSON and client biomes, then writes:
   sunrise and sunset colors, the lower peak sun illuminance, and the paler
   brighter moon from docs/vibrant-visuals/lighting-test-1.0.30.md
 - biomes/*.client_biome.json copied in full, with lighting_identifier
-  retargeted at those choice: ids and color_grading_identifier set to
-  choice:default_color_grading
+  retargeted at those choice: ids, color_grading_identifier set to
+  choice:default_color_grading, and overworld atmosphere_identifier set to
+  choice:default_atmospherics
 
 Biomes on ice, mushroom, pale garden, or end lighting are not copied.
 Nether biomes that use minecraft:default_color_grading are copied with only
-the color grading identifier changed. Their lighting stays minecraft:nether_lighting.
+the color grading identifier changed. Their lighting stays
+minecraft:nether_lighting and their atmosphere stays the vanilla Nether sky.
 
 The script checks that each written biome differs from vanilla only in those
 identifiers. It refuses to write if that check fails.
@@ -34,6 +36,7 @@ import sys
 from pathlib import Path
 
 from constants import (
+    ATMOSPHERE_ID,
     CHOICE_MOON_COLOR,
     CHOICE_NOON_SUN,
     CHOICE_SUN_COLORS,
@@ -164,7 +167,12 @@ def color_grading_id(data: dict) -> str | None:
     return component_id(data, "minecraft:color_grading_identifier", "color_grading_identifier")
 
 
+def atmosphere_id(data: dict) -> str | None:
+    return component_id(data, "minecraft:atmosphere_identifier", "atmosphere_identifier")
+
+
 GRADING_VALUE = re.compile(r'("color_grading_identifier": ")minecraft:[A-Za-z0-9_]+(")')
+ATMOSPHERE_VALUE = re.compile(r'("atmosphere_identifier": ")minecraft:[A-Za-z0-9_]+(")')
 
 
 def retarget_color_grading(text: str, label: str) -> str:
@@ -172,6 +180,13 @@ def retarget_color_grading(text: str, label: str) -> str:
     if len(found) != 1:
         raise SystemExit(f"{label}: expected one color grading value, found {len(found)}")
     return GRADING_VALUE.sub(rf'\1{COLOR_GRADING_ID}\2', text, count=1)
+
+
+def retarget_atmosphere(text: str, label: str) -> str:
+    found = ATMOSPHERE_VALUE.findall(text)
+    if len(found) != 1:
+        raise SystemExit(f"{label}: expected one atmosphere value, found {len(found)}")
+    return ATMOSPHERE_VALUE.sub(rf'\1{ATMOSPHERE_ID}\2', text, count=1)
 
 
 def apply_biomes(biomes_dir: Path, dest_dir: Path) -> list[str]:
@@ -183,6 +198,7 @@ def apply_biomes(biomes_dir: Path, dest_dir: Path) -> list[str]:
         data = json.loads(original)
         current = lighting_id(data)
         grading = color_grading_id(data)
+        atmosphere = atmosphere_id(data)
         text = original
         new_lighting = None
         if current in id_map:
@@ -194,6 +210,12 @@ def apply_biomes(biomes_dir: Path, dest_dir: Path) -> list[str]:
         grading_changed = bool(grading and grading.startswith("minecraft:"))
         if grading_changed:
             text = retarget_color_grading(text, source.name)
+        # Overworld copies get the desaturated default sky. Nether keeps its own.
+        atmosphere_changed = bool(
+            new_lighting is not None and atmosphere and atmosphere.startswith("minecraft:")
+        )
+        if atmosphere_changed:
+            text = retarget_atmosphere(text, source.name)
         updated = json.loads(text)
         check = json.loads(text)
         components = check["minecraft:client_biome"]["components"]
@@ -201,12 +223,18 @@ def apply_biomes(biomes_dir: Path, dest_dir: Path) -> list[str]:
             components["minecraft:lighting_identifier"]["lighting_identifier"] = current
         if grading_changed:
             components["minecraft:color_grading_identifier"]["color_grading_identifier"] = grading
+        if atmosphere_changed:
+            components["minecraft:atmosphere_identifier"]["atmosphere_identifier"] = atmosphere
         if check != data:
-            raise SystemExit(f"{source.name}: biome JSON changed besides lighting and color grading")
+            raise SystemExit(
+                f"{source.name}: biome JSON changed besides lighting, color grading, and atmosphere"
+            )
         if new_lighting is not None and lighting_id(updated) != new_lighting:
             raise SystemExit(f"{source.name}: lighting identifier was not updated")
         if grading_changed and color_grading_id(updated) != COLOR_GRADING_ID:
             raise SystemExit(f"{source.name}: color grading identifier was not updated")
+        if atmosphere_changed and atmosphere_id(updated) != ATMOSPHERE_ID:
+            raise SystemExit(f"{source.name}: atmosphere identifier was not updated")
         (dest_dir / source.name).write_text(text, encoding="utf-8")
         written.append(source.name)
     if not written:

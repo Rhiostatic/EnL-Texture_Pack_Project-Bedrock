@@ -12,6 +12,13 @@ Pack path: `development_resource_packs/Choice Textures_rp/`
 3. Credit licenses stay under `credits/` (do not edit Faithful `LICENSE.txt`).
 4. Vibrant Visuals PBR maps (`_mer` / `_mers` / `_normal` / `_heightmap`) are added only in the phase that calls for them, and that phase must log source and provenance here. Do not import those maps while filling color holes. Education Edition stays out. Generated block `.texture_set.json` files are pack config, not art imports; see 2026-11-13.
 
+## 2026-12-09 — Vibrant Visuals lighting test 1.0.31 (no art)
+
+- **Not an art fill.** No color PNG/TGA was replaced. No PBR map images were added.
+- **Pack rev:** display stays `v26.12.08 Choice Textures`. Manifest header and module `1.0.30` → `1.0.31`. UUIDs unchanged. `pbr` kept.
+- **JSON:** midtone saturation `0.88` → `0.92`, midtone contrast `1.0` → `1.05`. Temperature stays `6500` / `color_temperature` (higher Kelvin is warmer on that type). Low-sun colors → `[255, 214, 165]`. Noon sun stays `[255, 223, 204]`. `atmospherics/atmospherics.json` is the v1.26.60.5 default with identifier `choice:default_atmospherics` and blue-dominant sky colors moved halfway toward gray. The 78 overworld client biomes point at it. Nether atmospheres stay vanilla.
+- **Docs:** `docs/vibrant-visuals/lighting-test-1.0.30.md`. Outside the pack. Not in the `.mcpack`.
+
 ## 2026-12-09 — Vibrant Visuals lighting test (no art)
 
 - **Not an art fill.** No color PNG/TGA was replaced. No `_mer` / `_mers` / `_normal` / `_heightmap` images were added. No atmospherics, fog, water, or cubemap JSON.

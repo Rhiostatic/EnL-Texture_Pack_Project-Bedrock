@@ -12,7 +12,7 @@
         "surface_color": "#0677ce"
       },
       "minecraft:atmosphere_identifier": {
-        "atmosphere_identifier": "minecraft:default_atmospherics"
+        "atmosphere_identifier": "choice:default_atmospherics"
       },
       "minecraft:color_grading_identifier": {
         "color_grading_identifier": "choice:default_color_grading"

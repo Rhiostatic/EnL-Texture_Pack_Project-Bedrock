@@ -6,11 +6,11 @@
     },
     "color_grading": {
       "midtones": {
-        "contrast": [1.0, 1.0, 1.0],
+        "contrast": [1.05, 1.05, 1.05],
         "gain": [1.0, 1.0, 1.0],
         "gamma": [2.2, 2.2, 2.2],
         "offset": [0.0, 0.0, 0.0],
-        "saturation": [0.88, 0.88, 0.88]
+        "saturation": [0.92, 0.92, 0.92]
       },
       "shadows": {
         "enabled": true,

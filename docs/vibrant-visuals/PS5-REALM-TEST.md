@@ -1,6 +1,18 @@
 # PS5 / Realm test
 
-Nothing in this pack was loaded on a PS5 from this repo. `tools/choice_vv/validate_vv.py` only checks JSON.
+`tools/choice_vv/validate_vv.py` only checks JSON. Erik loaded 1.0.30 on PS5. 1.0.31 has not been loaded yet.
+
+## Lighting test — manifest 1.0.31
+
+Pack: manifest `1.0.31`, `pack.name` `v26.12.08 Choice Textures`. Use `Choice-Textures-v26.12.08-1.0.31-lighting-test.mcpack` (not committed). Same setup as the 1.0.30 pass: Realm base pack, Vibrant Visuals, Performance preset, low shadows.
+
+1. **Morning.** Grass should read green, not mint or teal. Nylium should stay red, not dusty mauve. The light should feel like sun, not a flat overcast. Low sun is `[255, 214, 165]`. Noon stays `[255, 223, 204]`.
+2. **Deepslate, sun and shade.** Stand by the deepslate on the house in direct sun, then in shade, at noon and in the morning. It should read neutral gray. Choice's deepslate PNGs are already R=G=B, so a remaining blue cast is still the sky. Zenith blue moved from `[103, 130, 170]` to `[119, 132, 152]`. Rayleigh at noon is still `10`, so a little blue scatter can remain.
+3. **Noon.** Grass, nylium, browns, water, and wool should stay as good as 1.0.30. Midtone saturation is `0.92` and contrast is `1.05` (were `0.88` and `1.0`).
+4. **Ignore the pink smear.** It is a fixed screen-position artifact from before 1.0.30.
+5. **Nether sky.** Crimson forest and the other Nether biomes still use vanilla Nether atmospheres. Only the overworld biomes in this pack use the desaturated sky.
+
+The 1.0.30 checklist below still describes that pass. Morning and the blue-gray stone note there are what 1.0.31 is trying to correct.
 
 ## Lighting test — manifest 1.0.30
 
