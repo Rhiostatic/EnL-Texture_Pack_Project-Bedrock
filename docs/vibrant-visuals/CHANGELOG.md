@@ -1,5 +1,24 @@
 # Changelog
 
+## v26.12.08 — manifest 1.0.31
+
+PS5 follow-up to the 1.0.30 lighting test. Noon was better. Morning was cool and flat, and neutral-gray deepslate picked up a blue cast at every time of day. Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.30` → `1.0.31`. UUIDs unchanged. `pbr` kept. No textures. No `.mcpack` committed. Numbers are in [lighting-test-1.0.30.md](lighting-test-1.0.30.md).
+
+- Midtone saturation `0.88` → `0.92`. Midtone contrast `1.0` → `1.05`. Shadow grade unchanged. Temperature stays `6500` / `color_temperature`. On that type, higher Kelvin is warmer, so `6000` would have cooled the image.
+- Low-sun color keys move to `[255, 214, 165]`. Noon stays `[255, 223, 204]`. Pink keys stay vanilla. Roofed forest sun peak stays `52.5`.
+- `atmospherics/atmospherics.json` copied from bedrock-samples v1.26.60.5. Identifier `choice:default_atmospherics`. Blue-dominant zenith and horizon colors move halfway toward gray. Warm horizon keys, Rayleigh, and Mie stay vanilla. The 78 overworld biomes point at it. Nether atmospheres stay `minecraft:`.
+
+## v26.12.08 — manifest 1.0.30
+
+Vibrant Visuals lighting test. Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.29` → `1.0.30`. UUIDs unchanged. `pbr` kept. No textures. No `.mcpack` committed. Numbers and the schema notes are in [lighting-test-1.0.30.md](lighting-test-1.0.30.md).
+
+- `color_grading/color_grading.json`, `format_version` `1.21.90`, identifier `choice:default_color_grading`. Tone map `hable` (vanilla default file is `generic`). Midtone saturation `1.05` → `0.88`, contrast `1.15` → `1.0`. Shadows enabled, `shadowsMax` `0.5`, offset `0.03`. Temperature stays `6500` / `color_temperature`.
+- The 78 phase 2 client biomes now point `color_grading_identifier` at that file. Atmosphere, fog, and water stay `minecraft:`.
+- Five Nether client biomes copied from bedrock-samples v1.26.60.5 (`crimson_forest`, `warped_forest`, `soulsand_valley`, `basalt_deltas`, `hell`) with only the color grading identifier changed. Lighting stays `minecraft:nether_lighting`.
+- Sun peak illuminance `100` → `75` (`roofed_forest` `70` → `52.5`). Sunrise and sunset oranges and golds move to peach. Noon sun stays `[255, 223, 204]`. Pink keys stay vanilla.
+- Moon peak illuminance `0.4` → `1.2`. Moon color on every shipped lighting file → `[190, 200, 225]`.
+- Ambient stays `#FFFFFF` / `0.02`. No atmospherics file. The schema has no cloud-brightness field.
+
 ## v26.12.08 — manifest 1.0.29
 
 Gap fill from the official Faithful 64x Release 16 Bedrock pack (CurseForge file `10144190`, `Faithful-64x-Release-16.mcpack`). Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.28` → `1.0.29`. UUIDs unchanged. `pbr` kept. No existing Choice color texture was replaced. `ui/panoramahdr_*` was not added.
