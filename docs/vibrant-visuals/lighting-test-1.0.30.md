@@ -1,8 +1,38 @@
 # Lighting test
 
-Manifest **1.0.32** is the current test. Erik loaded 1.0.31 on PS5. Morning and noon stay as they were. Color grading is unchanged.
+Manifest **1.0.33** is the current test. Erik compared 1.0.32 with Vibrant Visuals off. Morning, noon, and sunset stay. Daytime sun peaks and sun colors stay.
+
+## Manifest 1.0.33 — twilight and a dimmer night
+
+Side-by-side with VV off, ticks 47000 (pre-dawn), 49000 (morning), 54000 (noon), 60000 (sunset), 61000 (dusk), and 66000 (midnight). Morning, noon, and sunset looked right. VV is still a little brighter than VV off, and midnight is still too bright. Dusk (`0.2917`) and pre-dawn (`0.7083`) cut the sun off too hard.
+
+Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.32` → `1.0.33`. UUIDs and `pbr` unchanged. Daytime peak keys stay `75.0` (`52.5` in roofed forest). Sun colors, ambient, sky intensity, emissive, midtones, temperature, and tone mapping are unchanged.
+
+### Sun taper
+
+| Key | 1.0.32 | 1.0.33 |
+|---|---|---|
+| `0.282000` | 1.0 | **1.2** |
+| `0.291500` | 0.01 | removed |
+| `0.292000` | 0.0 | removed |
+| `0.295000` | — | **0.35** |
+| `0.305000` | — | **0.0** |
+| `0.695000` | — | **0.0** |
+| `0.708000` | — | **0.35** |
+| `0.709000` | 0.0 | removed |
+| `0.719000` | 1.0 | **1.2** |
+
+### Moon and night sky
+
+Moon color stays `[225, 225, 232]`. Off keys stay `0.0`. Peak `0.9` → `0.65` at `0.285000` and `0.725000`.
+
+Night zenith `0.352560` and `0.644880`: `[40, 40, 40]` → `[20, 22, 26]`. Night horizon `0.401799` and `0.616996`: `[108, 111, 118]` → `[72, 75, 82]`. Daytime zenith, daytime horizon, warm sunrise/sunset keys, and Rayleigh are unchanged.
+
+Shadow offset `[0.03, 0.03, 0.03]` → `[0.015, 0.015, 0.015]`. `shadowsMax`, shadow contrast, gain, gamma, and saturation stay.
 
 ## Manifest 1.0.32 — dusk and night
+
+Erik loaded this pass. Morning and noon from it are what 1.0.33 keeps.
 
 Wool swatch board, Vibrant Visuals, Performance, low shadows. `/time set` 23000 (pre-dawn), 25000 (morning), 36000 (sunset), 37000 (dusk), 42000 (midnight). Morning and noon looked neutral. Midnight was a bit bright. Dusk, midnight, and pre-dawn washed blue/teal, and sunset cooled early because the moon reached `1.2` while the sun was still up.
 

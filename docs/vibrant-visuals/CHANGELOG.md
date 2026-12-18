@@ -1,5 +1,14 @@
 # Changelog
 
+## v26.12.08 — manifest 1.0.33
+
+Twilight and night follow-up after Erik compared 1.0.32 with Vibrant Visuals off. Morning, noon, and sunset stay. Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.32` → `1.0.33`. UUIDs unchanged. `pbr` kept. No `.mcpack` committed. Numbers are in [lighting-test-1.0.30.md](lighting-test-1.0.30.md).
+
+- Dusk sun taper: `0.282` `1.0` → `1.2`, then `0.295` `0.35`, off at `0.305`. Pre-dawn: off at `0.695`, `0.708` `0.35`, `0.719` `1.2`. Daytime peaks unchanged.
+- Moon peak `0.9` → `0.65`. Color stays `[225, 225, 232]`.
+- Night zenith `[40, 40, 40]` → `[20, 22, 26]`. Night horizon `[108, 111, 118]` → `[72, 75, 82]`. Rayleigh unchanged.
+- Shadow offset `0.03` → `0.015`. Midtones unchanged.
+
 ## v26.12.08 — manifest 1.0.32
 
 Dusk and night follow-up after Erik loaded 1.0.31. Morning and noon stay. Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.31` → `1.0.32`. UUIDs unchanged. `pbr` kept. Color grading unchanged. No `.mcpack` committed. Numbers are in [lighting-test-1.0.30.md](lighting-test-1.0.30.md).

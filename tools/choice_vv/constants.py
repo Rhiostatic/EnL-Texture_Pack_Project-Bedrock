@@ -48,23 +48,26 @@ CHOICE_SUN_PEAK = 75.0
 VANILLA_ROOFED_SUN_PEAK = 70.0
 CHOICE_ROOFED_SUN_PEAK = 52.5
 # Near-horizon sun illuminance. Unchanged from vanilla.
+# Twilight taper. 1.0.33 replaces the hard dusk cutoff and the hard pre-dawn
+# onset with a short warm fade. Daytime peaks are unchanged.
 SUN_LOW_ILLUMINANCE = {
-    "0.282000": 1.0,
-    "0.291500": 0.01,
-    "0.292000": 0.0,
-    "0.709000": 0.0,
-    "0.719000": 1.0,
+    "0.282000": 1.2,
+    "0.295000": 0.35,
+    "0.305000": 0.0,
+    "0.695000": 0.0,
+    "0.708000": 0.35,
+    "0.719000": 1.2,
 }
 
 # Moon. Vanilla peaks were 0.4 at 0.225 and 0.735. 1.0.30 used 1.2 on those
 # keys. 1.0.32 uses 0.9 and holds the moon off through sunset (0.25).
 VANILLA_MOON_PEAK = 0.4
-CHOICE_MOON_PEAK = 0.9
+CHOICE_MOON_PEAK = 0.65
 CHOICE_MOON_ILLUMINANCE = {
     "0.000000": 0.0,
     "0.255000": 0.0,
-    "0.285000": 0.9,
-    "0.725000": 0.9,
+    "0.285000": 0.65,
+    "0.725000": 0.65,
     "0.750000": 0.0,
     "1.000000": 0.0,
 }
@@ -93,7 +96,7 @@ MIDTONE_OFFSET = 0.0
 # Shadow band stays at the 1.0.30 values. 1.0.31 only moves midtones.
 SHADOW_SATURATION = 0.88
 SHADOW_CONTRAST = 1.0
-SHADOW_OFFSET = 0.03
+SHADOW_OFFSET = 0.015
 SHADOWS_MAX = 0.5
 # type color_temperature: higher Kelvin is warmer, lower Kelvin is cooler.
 # 6500 stays. Dropping to 6000 would cool the image further.
@@ -116,8 +119,8 @@ VANILLA_SKY_ZENITH = {
 CHOICE_SKY_ZENITH = {
     "0.000000": [119, 132, 152],
     "0.199685": [119, 132, 152],
-    "0.352560": [40, 40, 40],
-    "0.644880": [40, 40, 40],
+    "0.352560": [20, 22, 26],
+    "0.644880": [20, 22, 26],
     "0.800315": [119, 132, 152],
 }
 VANILLA_SKY_HORIZON = {
@@ -142,8 +145,8 @@ CHOICE_SKY_HORIZON = {
     "0.239274": [255, 187, 163],
     "0.276382": [136, 108, 108],
     "0.361464": [175, 175, 184],
-    "0.401799": [108, 111, 118],
-    "0.616996": [108, 111, 118],
+    "0.401799": [72, 75, 82],
+    "0.616996": [72, 75, 82],
     "0.654508": [162, 162, 172],
     "0.706861": [216, 208, 214],
     "0.748744": [255, 211, 179],

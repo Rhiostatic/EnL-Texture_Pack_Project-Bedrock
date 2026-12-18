@@ -87,14 +87,32 @@ def apply_lighting_test(text: str, filename: str) -> str:
     # 1.0.32 moon curve: off through sunset (0.25), peak 0.9, off again by 0.75.
     moon_keys = (
         ('"0.200000": 0.0', '"0.255000": 0.0', 1),
-        ('"0.225000": 0.4', '"0.285000": 0.9', 1),
-        ('"0.735000": 0.4', '"0.725000": 0.9', 1),
+        ('"0.225000": 0.4', '"0.285000": 0.65', 1),
+        ('"0.735000": 0.4', '"0.725000": 0.65', 1),
     )
     for old, new, expected in moon_keys:
         found = text.count(old)
         if found != expected:
             raise SystemExit(f"{filename}: expected {expected} of {old}, found {found}")
         text = text.replace(old, new)
+    # 1.0.33 twilight: a short fade instead of the hard sun cutoff.
+    twilight = (
+        ('"0.282000": 1.0', '"0.282000": 1.2', 1),
+        ('"0.291500": 0.01', '"0.295000": 0.35', 1),
+        ('"0.292000": 0.0', '"0.305000": 0.0', 1),
+        ('"0.719000": 1.0', '"0.719000": 1.2', 1),
+    )
+    for old, new, expected in twilight:
+        found = text.count(old)
+        if found != expected:
+            raise SystemExit(f"{filename}: expected {expected} of {old}, found {found}")
+        text = text.replace(old, new)
+    def predawn(match: re.Match) -> str:
+        indent = match.group(1)
+        return f'{indent}"0.695000": 0.0,\n{indent}"0.708000": 0.35,'
+    text, predawn_count = re.subn(r'^([ \t]*)"0.709000": 0.0,', predawn, text, count=1, flags=re.M)
+    if predawn_count != 1:
+        raise SystemExit(f"{filename}: expected one 0.709000 sun key, found {predawn_count}")
     for key, vanilla in VANILLA_SUN_COLORS.items():
         choice = CHOICE_SUN_COLORS[key]
         if vanilla == choice or vanilla == VANILLA_NOON_SUN:
