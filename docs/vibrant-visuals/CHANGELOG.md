@@ -1,5 +1,12 @@
 # Changelog
 
+## v26.12.08 — manifest 1.0.32
+
+Dusk and night follow-up after Erik loaded 1.0.31. Morning and noon stay. Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.31` → `1.0.32`. UUIDs unchanged. `pbr` kept. Color grading unchanged. No `.mcpack` committed. Numbers are in [lighting-test-1.0.30.md](lighting-test-1.0.30.md).
+
+- Moon peak `1.2` → `0.9`, and the ramp waits until after sunset (`0.255` still `0`, `0.285` is `0.9`, held through `0.725`, off at `0.75`). Color `[190, 200, 225]` → `[225, 225, 232]`. Same on all seven lighting files. Sun values unchanged.
+- Night horizon keys lose the remaining blue. Night Rayleigh `5.0` → `2.0` at `0.330402` and `0.640704`. Day Rayleigh stays `10.0`. Sunrise and sunset Rayleigh stay `5.0`.
+
 ## v26.12.08 — manifest 1.0.31
 
 PS5 follow-up to the 1.0.30 lighting test. Noon was better. Morning was cool and flat, and neutral-gray deepslate picked up a blue cast at every time of day. Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.30` → `1.0.31`. UUIDs unchanged. `pbr` kept. No textures. No `.mcpack` committed. Numbers are in [lighting-test-1.0.30.md](lighting-test-1.0.30.md).

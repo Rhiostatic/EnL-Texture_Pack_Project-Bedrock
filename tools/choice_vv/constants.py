@@ -56,13 +56,15 @@ SUN_LOW_ILLUMINANCE = {
     "0.719000": 1.0,
 }
 
-# Moon. Peak keys were 0.4 on every shipped file. Color differed by file.
-MOON_PEAK_KEYS = ("0.225000", "0.735000")
+# Moon. Vanilla peaks were 0.4 at 0.225 and 0.735. 1.0.30 used 1.2 on those
+# keys. 1.0.32 uses 0.9 and holds the moon off through sunset (0.25).
 VANILLA_MOON_PEAK = 0.4
-CHOICE_MOON_PEAK = 1.2
-MOON_OFF_ILLUMINANCE = {
+CHOICE_MOON_PEAK = 0.9
+CHOICE_MOON_ILLUMINANCE = {
     "0.000000": 0.0,
-    "0.200000": 0.0,
+    "0.255000": 0.0,
+    "0.285000": 0.9,
+    "0.725000": 0.9,
     "0.750000": 0.0,
     "1.000000": 0.0,
 }
@@ -75,7 +77,7 @@ VANILLA_MOON_COLOR = {
     "mangrove_swamp_lighting.json": [88, 129, 255],
     "desert_lighting.json": [62, 108, 255],
 }
-CHOICE_MOON_COLOR = [190, 200, 225]
+CHOICE_MOON_COLOR = [225, 225, 232]
 
 # One color grade for the lighting test. Filename color_grading.json is the
 # reserved default. Biomes in this pack point at the choice: identifier.
@@ -139,11 +141,11 @@ CHOICE_SKY_HORIZON = {
     "0.217114": [243, 184, 149],
     "0.239274": [255, 187, 163],
     "0.276382": [136, 108, 108],
-    "0.361464": [180, 180, 215],
-    "0.401799": [101, 118, 138],
-    "0.616996": [101, 118, 138],
-    "0.654508": [160, 160, 207],
-    "0.706861": [219, 201, 226],
+    "0.361464": [175, 175, 184],
+    "0.401799": [108, 111, 118],
+    "0.616996": [108, 111, 118],
+    "0.654508": [162, 162, 172],
+    "0.706861": [216, 208, 214],
     "0.748744": [255, 211, 179],
     "0.786432": [226, 213, 191],
     "0.830049": [187, 190, 194],

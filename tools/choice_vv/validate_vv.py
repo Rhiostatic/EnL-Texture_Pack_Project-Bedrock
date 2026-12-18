@@ -15,7 +15,7 @@ from pathlib import Path
 
 from constants import (
     CHOICE_MOON_COLOR,
-    CHOICE_MOON_PEAK,
+    CHOICE_MOON_ILLUMINANCE,
     CHOICE_NOON_SUN,
     CHOICE_ROOFED_SUN_PEAK,
     ATMOSPHERE_FILE,
@@ -37,8 +37,6 @@ from constants import (
     MIDTONE_GAMMA,
     MIDTONE_OFFSET,
     MIDTONE_SATURATION,
-    MOON_OFF_ILLUMINANCE,
-    MOON_PEAK_KEYS,
     NETHER_GRADING_BIOMES,
     NETHER_LIGHTING_ID,
     SHADOW_CONTRAST,
@@ -153,11 +151,11 @@ def check_manifest() -> None:
     header = data.get("header", {})
     if header.get("min_engine_version") != [1, 21, 120]:
         fail(f"min_engine_version is {header.get('min_engine_version')}, expected [1, 21, 120]")
-    if header.get("version") != [1, 0, 31]:
+    if header.get("version") != [1, 0, 32]:
         fail(f"header version is {header.get('version')}")
     modules = data.get("modules") or []
-    if not modules or modules[0].get("version") != [1, 0, 31]:
-        fail("module version is not [1, 0, 31]")
+    if not modules or modules[0].get("version") != [1, 0, 32]:
+        fail("module version is not [1, 0, 32]")
     if header.get("uuid") != "c7eb999a-07ec-4fc9-b41a-4bc952734511":
         fail("header uuid changed")
     if modules and modules[0].get("uuid") != "64319acf-204b-4f5c-89ef-38f8d23f2598":
@@ -249,7 +247,7 @@ def check_lighting() -> None:
         )
         expect_number_map(
             moon.get("illuminance"),
-            {**MOON_OFF_ILLUMINANCE, **{key: CHOICE_MOON_PEAK for key in MOON_PEAK_KEYS}},
+            CHOICE_MOON_ILLUMINANCE,
             f"{filename} moon illuminance",
         )
         moon_colors = moon.get("color")
@@ -481,8 +479,18 @@ def check_atmospherics() -> None:
     if horizon != CHOICE_SKY_HORIZON:
         fail(f"sky horizon is {horizon}")
     rayleigh = settings.get("rayleigh_strength") or {}
-    if not same_number(rayleigh.get("0.000000"), 10.0) or not same_number(rayleigh.get("1.000000"), 10.0):
-        fail(f"noon rayleigh changed: {rayleigh.get('0.000000')} {rayleigh.get('1.000000')}")
+    for key, want in (
+        ("0.000000", 10.0),
+        ("0.138743", 10.0),
+        ("0.250000", 5.0),
+        ("0.330402", 2.0),
+        ("0.640704", 2.0),
+        ("0.717412", 5.0),
+        ("0.929310", 10.0),
+        ("1.000000", 10.0),
+    ):
+        if not same_number(rayleigh.get(key), want):
+            fail(f"rayleigh {key} is {rayleigh.get(key)}, expected {want}")
     moon_mie = settings.get("moon_mie_strength") or {}
     if not same_number(moon_mie.get("0.0"), 0.0) or not same_number(moon_mie.get("1.0"), 0.0):
         fail(f"moon mie changed: {moon_mie}")

@@ -1,8 +1,44 @@
 # Lighting test
 
-Manifest **1.0.31** is the current test. The 1.0.30 section below is the previous pass, which Erik loaded on PS5.
+Manifest **1.0.32** is the current test. Erik loaded 1.0.31 on PS5. Morning and noon stay as they were. Color grading is unchanged.
+
+## Manifest 1.0.32 — dusk and night
+
+Wool swatch board, Vibrant Visuals, Performance, low shadows. `/time set` 23000 (pre-dawn), 25000 (morning), 36000 (sunset), 37000 (dusk), 42000 (midnight). Morning and noon looked neutral. Midnight was a bit bright. Dusk, midnight, and pre-dawn washed blue/teal, and sunset cooled early because the moon reached `1.2` while the sun was still up.
+
+Display name stays `v26.12.08 Choice Textures`. Header and module `1.0.31` → `1.0.32`. UUIDs and `pbr` unchanged. Sun illuminance, sun color, ambient, sky intensity, emissive, and `color_grading/color_grading.json` are unchanged. Roofed forest sun peak stays `52.5`.
+
+### Moon
+
+Same curve and color on `global.json` and the six biome lighting files. Peak `1.2` → `0.9` (about a quarter less light, aimed at a small perceived dimming that still leaves a moonlight sheen). The ramp starts after sunset (`0.25`) instead of at `0.225`.
+
+| Key | 1.0.31 | 1.0.32 |
+|---|---|---|
+| `0.000000` | 0.0 | 0.0 |
+| `0.200000` | 0.0 | removed |
+| `0.225000` | 1.2 | removed |
+| `0.255000` | — | 0.0 |
+| `0.285000` | — | 0.9 |
+| `0.725000` | — | 0.9 |
+| `0.735000` | 1.2 | removed |
+| `0.750000` | 0.0 | 0.0 |
+| `1.000000` | 0.0 | 0.0 |
+| Color at `0.0` and `1.0` | `[190, 200, 225]` | `[225, 225, 232]` |
+
+### Night sky
+
+Daytime zenith, daytime horizon, and warm sunrise/sunset horizon keys are unchanged. Night Rayleigh at `0.330402` and `0.640704` goes from `5.0` to `2.0`. Day Rayleigh stays `10.0`. Sunset and sunrise Rayleigh (`0.250000`, `0.717412`) stay `5.0`.
+
+| Horizon key | 1.0.31 | 1.0.32 |
+|---|---|---|
+| `0.361464` | 180, 180, 215 | **175, 175, 184** |
+| `0.401799`, `0.616996` | 101, 118, 138 | **108, 111, 118** |
+| `0.654508` | 160, 160, 207 | **162, 162, 172** |
+| `0.706861` | 219, 201, 226 | **216, 208, 214** |
 
 ## Manifest 1.0.31 — after the PS5 pass
+
+Erik later loaded this pack. Morning and noon from this pass are what 1.0.32 keeps.
 
 Erik on PS5, Vibrant Visuals, Performance preset, low shadows, pack 1.0.30:
 

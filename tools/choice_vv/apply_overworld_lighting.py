@@ -84,10 +84,17 @@ def apply_lighting_test(text: str, filename: str) -> str:
         if text.count("100.0") != 4:
             raise SystemExit(f"{filename}: expected four 100.0 sun peaks")
         text = text.replace("100.0", "75.0")
-    peaks = len(re.findall(r"(?<![\d.])0\.4(?![\d])", text))
-    if peaks != 2:
-        raise SystemExit(f"{filename}: expected two 0.4 moon peaks, found {peaks}")
-    text = re.sub(r"(?<![\d.])0\.4(?![\d])", "1.2", text)
+    # 1.0.32 moon curve: off through sunset (0.25), peak 0.9, off again by 0.75.
+    moon_keys = (
+        ('"0.200000": 0.0', '"0.255000": 0.0', 1),
+        ('"0.225000": 0.4', '"0.285000": 0.9', 1),
+        ('"0.735000": 0.4', '"0.725000": 0.9', 1),
+    )
+    for old, new, expected in moon_keys:
+        found = text.count(old)
+        if found != expected:
+            raise SystemExit(f"{filename}: expected {expected} of {old}, found {found}")
+        text = text.replace(old, new)
     for key, vanilla in VANILLA_SUN_COLORS.items():
         choice = CHOICE_SUN_COLORS[key]
         if vanilla == choice or vanilla == VANILLA_NOON_SUN:
