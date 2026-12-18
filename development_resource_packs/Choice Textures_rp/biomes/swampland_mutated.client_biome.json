@@ -26,10 +26,10 @@
         "color": "#7B5334"
       },
       "minecraft:atmosphere_identifier": {
-        "atmosphere_identifier": "minecraft:swampland_atmospherics"
+        "atmosphere_identifier": "choice:default_atmospherics"
       },
       "minecraft:color_grading_identifier": {
-        "color_grading_identifier": "minecraft:swampland_color_grading"
+        "color_grading_identifier": "choice:default_color_grading"
       },
       "minecraft:lighting_identifier": {
         "lighting_identifier": "choice:swampland_lighting"

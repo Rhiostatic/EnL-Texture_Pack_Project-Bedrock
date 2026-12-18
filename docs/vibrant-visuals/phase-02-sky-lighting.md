@@ -1,6 +1,8 @@
 # Phase 2 — Sky and lighting
 
-Goal: start from vanilla's Vibrant Visuals lighting and warm noon a little, in line with Choice's Faithful art. No new sky style. No atmosphere, fog, water, or color grading files.
+Manifest **1.0.30** changes sun illuminance, sunrise and sunset color, the moon, and adds one color grade on top of this phase. Those numbers are in [lighting-test-1.0.30.md](lighting-test-1.0.30.md). The tables below are the phase 2 baseline, before that test.
+
+Goal: start from vanilla's Vibrant Visuals lighting and warm noon a little, in line with Choice's Faithful art. No new sky style. Phase 2 itself added no atmosphere, fog, water, or color grading files.
 
 Vanilla baseline: Mojang `bedrock-samples` tag **v1.26.60.5**, `resource_pack/lighting/*.json` and `resource_pack/biomes/*.client_biome.json`.
 
@@ -15,7 +17,7 @@ Schemas used:
 
 Since Bedrock 1.21.90, vanilla per-biome lighting wins over a pack's `lighting/global.json`. The Learn page says you assign your lighting by identifier on each client biome. In v1.26.60.5, 48 biomes already point at `minecraft:default_lighting`, and others point at named presets. A Choice `global.json` alone would not replace those assignments.
 
-Choice copies the vanilla client biome file and changes only `lighting_identifier`. Fog, water color, atmosphere identifier, color grading identifier, and sounds stay on `minecraft:` names. Choice does not ship `atmospherics/`, `fogs/`, `water/`, `color_grading/`, `local_lighting/`, or cubemaps, so those names still resolve to vanilla.
+Choice copies the vanilla client biome file and, in phase 2, changes only `lighting_identifier`. Fog, water color, atmosphere identifier, and sounds stay on `minecraft:` names. The 1.0.30 lighting test retargets `color_grading_identifier` to `choice:default_color_grading` and ships `color_grading/color_grading.json`. Manifest 1.0.31 also ships `atmospherics/atmospherics.json` and points the overworld biomes at `choice:default_atmospherics`. Choice still does not ship `fogs/`, `water/`, `local_lighting/`, or cubemaps, so those names still resolve to vanilla. Nether atmospheres stay `minecraft:`.
 
 The copy is the whole file from that tag. `tools/choice_vv/apply_overworld_lighting.py` refuses to write a biome if any field other than the lighting identifier differs from the vanilla JSON. **Untested in-game:** that the client applies a higher pack's client biome this way on PS5. Fancy grass and water in the checklist are the check. If a future stable tag adds a biome component, these copies hide it until the script is re-run.
 
